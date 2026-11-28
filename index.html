@@ -75,7 +75,7 @@ section{margin-top:26px;scroll-margin-top:14px}
 #coinCount{font-size:12px;color:var(--dim)}
 /* markets table */
 .mkt-table{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-/* v36: Markets scroll fix (mockup-approved by Sam) — the pairs list lives
+/* v38: Markets scroll fix (mockup-approved by Sam) — the pairs list lives
    in a bordered box of FIXED height with its own internal scroll; the
    header row sticks to the top of the box, the scrollbar is gold, a
    bottom fade hints at more rows, and the last visible row is cut mid-way
@@ -677,7 +677,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .ai-text b{color:#f2f4f6}
 .ai-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(220,230,240,.08);font-size:11px;color:var(--dim);line-height:1.5}
 #aiChatLog{min-height:420px;max-height:560px;overflow-y:auto}
-/* v36: "Latest" pill — jumps back to the newest message. Sticky
+/* v38: "Latest" pill — jumps back to the newest message. Sticky
    inside the chat log, so it floats at the bottom of the visible
    area while the user reads older messages; shown only then. */
 #aiChatLog .ai-chat-latest{position:sticky;bottom:12px;z-index:5;display:block;width:max-content;margin:8px auto 0;padding:7px 16px;border-radius:999px;border:1px solid #d9a400;background:#f5b90d;color:#14100a;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
@@ -704,14 +704,17 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .input-row input{flex:1;background:#0d1117;border:1px solid var(--line);border-radius:999px;padding:11px 14px;color:var(--text);font-size:13.5px;font-family:inherit;outline:none;min-width:0}
 .input-row button{background:#d6a84b;color:#07090c;border:none;border-radius:999px;padding:0 18px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}
 .input-row button:active{transform:scale(.96)}
-/* ---- Voice input + spoken answers v36 ---- */
+/* ---- Voice input + spoken answers v38 ---- */
 .input-row button.mic-btn{flex:none;align-self:center;min-height:0;width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}
 .input-row button.mic-btn svg{display:block}
 .input-row button.attach-btn{flex:none;align-self:center;min-height:0;width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center}
 .input-row button.attach-btn svg{display:block}
-/* ---- Attach preview strip in the Ask AI composer (v36) ---- */
+/* ---- Attach preview strip in the Ask AI composer (v38) ---- */
 .attach-preview{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 10px}
 .attach-preview[hidden]{display:none}
+.photo-chip{display:inline-flex;align-items:center;gap:6px;margin:0 2px 10px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--gold);background:#0d1117}
+.photo-chip[hidden]{display:none}
+.photo-chip button{width:18px;height:18px;min-height:0;padding:0;border-radius:50%;border:none;background:rgba(214,168,75,.2);color:#fff;font-size:11px;line-height:1;cursor:pointer}
 .attach-thumb{position:relative;flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0d1117}
 .attach-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .attach-thumb button{position:absolute;top:2px;right:2px;width:20px;height:20px;min-height:0;padding:0;border-radius:50%;border:none;background:rgba(7,9,12,.85);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -723,7 +726,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .voice-btn.off{opacity:.45}
 .voice-btn.off .wv{display:none}
 .voice-btn.off .mute{display:block}
-/* ---- Legal collapsible rows v36 ---- */
+/* ---- Legal collapsible rows v38 ---- */
 .risk-coll{padding:0;overflow:hidden}
 .risk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:0;background:none;border:none;padding:11px 14px;font-size:12.5px;color:#e8d9a0;font-family:inherit;text-align:left;cursor:pointer}
 .risk-head b{color:var(--gold)}
@@ -732,7 +735,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .risk-body{padding:0 14px 12px;font-size:12.5px;line-height:1.6}
 </style>
 <style>
-/* ---- Hamburger menu + drawer v36 (28 Nov 2026) ---- */
+/* ---- Hamburger menu + drawer v38 (28 Nov 2026) ---- */
 .tp-menu-btn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(214,168,75,.35);background:rgba(17,22,28,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tp-menu-btn:active{transform:scale(.94)}
 .tp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;opacity:0;pointer-events:none;will-change:opacity;transition:opacity .22s cubic-bezier(.32,.72,.35,1)}
@@ -774,7 +777,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 body.tp-reduce-motion *,body.tp-reduce-motion *::before,body.tp-reduce-motion *::after{animation:none!important;transition:none!important}
 </style>
 <style>
-/* ---- Live voice call with Aria v36 (29 Nov 2026) ---- */
+/* ---- Live voice call with Aria v38 (29 Nov 2026) ---- */
 /* Small floating call panel, like Muse's own call UI: a compact
    rounded card that slides in from the right and floats over the
    app (the app stays visible behind it). Drag it by the header.
@@ -830,7 +833,7 @@ body.tp-reduce-motion *,body.tp-reduce-motion *::before,body.tp-reduce-motion *:
 @media (prefers-reduced-motion:reduce){.tpc-panel-card{animation:none}.tpc-photo-wrap{animation:none}.tpc-wave span{animation:none}.tpc-ctl{transition:none}}
 </style>
 <style>
-/* ---- Smoothness pass v36 (29 Nov 2026) ---- */
+/* ---- Smoothness pass v38 (29 Nov 2026) ---- */
 /* Whole-app scroll smoothness: GPU-composited motion only, no layout or
    paint work on scroll. The v8 look (aurora, stars, glow, pulse,
    shimmer, glass) is UNCHANGED — only HOW it renders changes. */
@@ -880,9 +883,9 @@ html{scroll-behavior:smooth}
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="fc-k">Portfolio Balance</div><div class="fc-v gold" id="fcBal">$10,000.00</div><div class="fc-s" id="fcBalSub">Cash $10,000.00 &middot; Unreal. $0.00</div></div>
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="fc-k">Profit / Loss</div><div class="fc-v" id="fcPnl">+$0.00</div><div class="fc-s" id="fcPnlSub">Realized $0.00 &middot; Unreal. $0.00</div></div>
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div><div class="fc-k">AI Signals</div><div class="fc-v" id="fcSig">&mdash;</div><div class="fc-s" id="fcSigSub">Loading signals&hellip;</div></div>
-      <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 1 1 16 0"/><line x1="12" y1="14" x2="15.5" y2="9.5"/><circle cx="12" cy="14" r="1.2"/></svg></div><div class="fc-k">Market Sentiment</div><div class="fc-v" style="color:#ff8296">11 &middot; Extreme Fear</div><div class="fc-s">Fear &amp; Greed &middot; snapshot 25 Nov</div></div>
+      <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 1 1 16 0"/><line x1="12" y1="14" x2="15.5" y2="9.5"/><circle cx="12" cy="14" r="1.2"/></svg></div><div class="fc-k">Market Sentiment</div><div class="fc-v" id="fgCardVal" style="color:#ff8296">&mdash;</div><div class="fc-s" id="fgCardSub">Fear &amp; Greed &middot; live</div></div>
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><div class="fc-k">Trending Coins &middot; 24h</div><div class="fc-trend" id="fcTrend"><div><span class="t-sym">&mdash;</span><span class="t-chg">&mdash;</span></div></div><div class="fc-s">Top gainers &middot; live Binance</div></div>
-      <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="fc-k">Market Overview</div><div class="fc-v">$2.08T</div><div class="fc-s">Total cap &middot; BTC dom 57.9% &middot; snapshot 25 Nov</div></div>
+      <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="fc-k">Market Overview</div><div class="fc-v">&mdash;</div><div class="fc-s">Total cap &middot; BTC dominance</div></div>
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div class="fc-k">Price Alerts</div><div class="fc-v" style="color:var(--dim)">No alerts</div><div class="fc-s">Alerts are not live yet</div></div>
       <div class="fc"><div class="fc-ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div><div class="fc-k">Trading Performance</div><div class="fc-v" id="fcWin">&mdash;</div><div class="fc-s" id="fcWinSub">No closed trades yet</div></div>
     </div>
@@ -893,10 +896,10 @@ html{scroll-behavior:smooth}
   <section id="dashboard">
     <div class="sec-head"><h2>Market Overview</h2><span class="hint">Whole crypto market, last 24 hours</span></div>
     <div class="mkt">
-      <div class="cell"><div class="k">Total Market Cap</div><div class="v num">$2.08T</div><div class="s down num">▼ 4.97% · 24h</div></div>
+      <div class="cell"><div class="k">Total Market Cap</div><div class="v num">&mdash;</div><div class="s" style="color:var(--sub)">Not in the live feed yet</div></div>
       <div class="cell"><div class="k">24h Volume</div><div class="v num" id="mktVol">$75.7B</div><div class="s down num" id="mktVolSub">▼ 14.84% vs prev day</div></div>
-      <div class="cell"><div class="k">BTC Dominance</div><div class="v num">57.9%</div><div class="s" style="color:var(--sub)">ETH 9.9% · SOL 2.0%</div></div>
-      <div class="cell"><div class="k">Fear &amp; Greed Index</div><div class="v num" style="color:#ff8296">11 · Extreme Fear</div><div class="gauge"><i style="left:11%"></i></div></div>
+      <div class="cell"><div class="k">BTC Dominance</div><div class="v num">&mdash;</div><div class="s" style="color:var(--sub)">Not in the live feed yet</div></div>
+      <div class="cell"><div class="k">Fear &amp; Greed Index</div><div class="v num" id="fgCellVal" style="color:#ff8296">&mdash;</div><div class="gauge"><i id="fgGauge" style="left:50%"></i></div></div>
     </div>
   </section>
 
@@ -1139,7 +1142,7 @@ html{scroll-behavior:smooth}
         <a class="btn" data-support-link href="https://t.me/Lustcoded?text=Hi%2C%20the%20TradePilot%20AI%20app%20is%20not%20working%20properly.%20Please%20help." target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">App issue</a>
       </div>
       <a class="chat-btn" data-support-link href="https://t.me/Lustcoded?text=Hi%2C%20I%27m%20facing%20some%20issues%20with%20TradePilot%20AI.%20Please%20help." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8L19.4 6.6c.4-.3-.1-.5-.6-.2L7.6 13.2 2.9 11.7c-1-.3-1-1 .2-1.5L21.3 3.5c.8-.3 1.6.2 1.3 1.1z"/></svg>Chat on Telegram · @Lustcoded</a>
-      <a class="chat-btn" data-website-link href="https://muse.ai/s/tradepilot-ai-website-lxv6xs2xcxk4exi7/TDeelhi-OAocFHrbmiJZTIvf87FQHopCW01AWMyRk9g" target="_blank" rel="noopener">🌐 Visit our Website · TradePilot AI</a>
+      <a class="chat-btn" data-website-link href="https://muse.ai/s/tradepilot-ai-website-lxv6xs2xcxk4exi7/TDeelhi-OAocFHrbmiJZTIvf87FQHopCW01AWMyRk9g" target="_blank" rel="noopener">Visit our Website · TradePilot AI</a>
     </div>
   </section>
 
@@ -1166,6 +1169,7 @@ html{scroll-behavior:smooth}
         <button type="button" class="chip" data-q="My balance?">My balance?</button>
       </div>
       <div id="aiAttachPreview" class="attach-preview" hidden></div>
+      <div id="aiPhotoChip" class="photo-chip" hidden>Photo remembered <button type="button" id="aiPhotoForgetBtn" aria-label="Forget photo">&times;</button></div>
       <div class="input-row"><input id="aiChatInput" type="text" placeholder="Ask AI anything about the market&hellip;" autocomplete="off"/><button type="button" id="aiAttachBtn" class="attach-btn" aria-label="Attach a photo or video"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#07090c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button><input type="file" id="aiAttachInput" accept="image/*,video/*" hidden /><button type="button" id="aiMicBtn" class="mic-btn" aria-label="Ask by voice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#07090c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button><button type="button" id="aiChatSend">Send</button></div>
       <button type="button" id="tpcCallOpenBtn" class="tpc-open-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call Aria</span></button></div>
     </div>
@@ -1196,7 +1200,7 @@ html{scroll-behavior:smooth}
   </section>
 
   <footer>
-    TradePilot AI · Telegram Mini App prototype. Market data snapshot from <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> taken 25 Nov 2026, 12:50 AM IST (BTC $59,905 · ETH $1,679.74 · SOL $69.36 · BNB $549.83 · XRP $0.9214); Fear &amp; Greed from alternative.me. Your C++ core's own Binance read the same hour was $59,971.20 — small differences between exchanges are normal. This preview refreshes only when rebuilt; live streaming arrives with the backend stage. Opened inside Telegram, your paper balance is saved on the TradePilot server to your Telegram account: the $10,000 starter balance is granted once only, a $0 balance stays $0, and Stars top-ups credited by the bot show here when you reopen the app. Open positions and trade history are saved on this phone. Opened in a regular browser, the balance is saved on this phone only, so clearing your browser data or switching phones starts it fresh.<br/>
+    TradePilot AI · Telegram Mini App. Live market data streams from the Binance public API — prices, candles and USDT spot pairs update in real time — and signals come from the TradePilot AI engine every 15 minutes. Fear & Greed sentiment is fetched live from alternative.me. Opened inside Telegram, your paper balance is saved on the TradePilot server to your Telegram account: the $10,000 starter balance is granted once only, a $0 balance stays $0, and Stars top-ups credited by the bot show here when you reopen the app. Open positions and trade history are saved on this phone. Opened in a regular browser, the balance is saved on this phone only, so clearing your browser data or switching phones starts it fresh.<br/>
     Charting library: TradingView Lightweight Charts™, Apache License 2.0 · © TradingView, Inc.
   </footer>
 </div>
@@ -1258,13 +1262,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v36<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v38<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v36</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v38</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -1278,7 +1282,7 @@ html{scroll-behavior:smooth}
   <div class="tp-modal-body">
     <p>Prices and candles come from the Binance public API (data-api.binance.vision).</p>
     <p>Signals are generated by the TradePilot C++ engine on GitHub Actions, every 15 minutes, for the top 10 coins.</p>
-    <p>Fear &amp; Greed sentiment is a snapshot from 25 Nov 2026.</p>
+    <p>Fear &amp; Greed sentiment is fetched live from alternative.me and updates with the market.</p>
     <p>Market data is free for everyone.</p>
     <p>TradePilot AI is not affiliated with Binance.</p>
   </div>
@@ -1296,7 +1300,7 @@ html{scroll-behavior:smooth}
   <a href="#support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 0-16.6 4.6L3 21l4.5-1.3A9 9 0 0 0 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>Support</a>
 </div></nav>
 
-<!-- L. LIVE VOICE CALL WITH ARIA (v36) — small floating panel, like Muse's call UI -->
+<!-- L. LIVE VOICE CALL WITH ARIA (v38) — small floating panel, like Muse's call UI -->
 <div id="tpcPanel" hidden role="dialog" aria-label="Live voice call with Aria">
   <section class="tpc-panel-card" id="tpcPanelCard">
     <div class="tpc-panel-head" id="tpcPanelHead">
@@ -1720,7 +1724,7 @@ function renderAI(){
     ['Volatility · Bollinger Bands','Price is trading between the lower band ('+fmt$(a.bbLower,d)+') and the middle band ('+fmt$(a.bbMid,d)+'). '+(p<a.bbMid?'Staying under the middle band keeps the short-term bias negative; a close back above it would be the first sign of stabilising.':'Holding above the middle band keeps the short-term bias positive.')],
     ['Key levels','Nearest support from the last 14 days is '+fmt$(a.support,d)+' ('+fmt((p-a.support)/p*100,1)+'% away); resistance is '+fmt$(a.resistance,d)+' ('+fmt((a.resistance-p)/p*100,1)+'% away). The EMA 50 zone is the closest hurdle on any bounce.'],
     ['Signal quality','The newest model signal for this pair is '+(latestSignal(state.pair)?latestSignal(state.pair).side+' from '+fmt$(latestSignal(state.pair).entry,d)+' with '+latestSignal(state.pair).confidence+'% model confidence':'—')+'. Across all pairs, only '+DATA.stats.winRate+'% of this model\u2019s closed signals reached the final TP3 target — treat confidence as a ranking score, not a probability of profit.'],
-    ['Risk factors','Market-wide Fear & Greed is at 11 (Extreme Fear) and total market cap fell 4.97% in 24h — volatility is high and sudden moves both ways are likely. Any paper position should respect its stop loss; a signal is a plan, not a promise.']
+    ['Risk factors',(fearGreed?('Market-wide Fear & Greed is at '+fearGreed.value+' ('+fearGreed.label+')'):('Market sentiment moves fast'))+' — volatility is high and sudden moves both ways are likely. Any paper position should respect its stop loss; a signal is a plan, not a promise.']
   ];
   $('aiGrid').innerHTML=items.map(function(x){return '<div class="ai-item"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('');
 }
@@ -1921,7 +1925,11 @@ function openPos(pair,side,usd,tag,sl,tp,lev){
 }
 function closePos(id,reason){
   var i=paper.open.findIndex(function(p){return p.id===id});if(i<0)return;
-  var p=paper.open[i],price=curPrice(p.pair),pnl=posPnl(p,price);
+  var p=paper.open[i],price=curPrice(p.pair);
+  /* v38: never close on a missing price — closing a BUY at $0 would wipe
+     the position value (and a SELL would create money). */
+  if(!isFinite(price)||price<=0){toast('Live price not available yet — try again in a few seconds.');return;}
+  var pnl=posPnl(p,price);
   paper.cash+=p.usd+pnl;
   paper.closed.unshift({pair:p.pair,side:p.side,usd:p.usd,qty:p.qty,entry:p.entry,exit:price,pnl:pnl,tag:p.tag,time:Date.now(),exitReason:reason||'Manual'});
   paper.open.splice(i,1);savePaper();renderPaper();
@@ -1973,6 +1981,45 @@ function takeSignal(x){
   if(usd<10){toast('No virtual cash left — refill your paper balance from the Store to keep trading');return}
   if(openPos(pair,x.side,usd,'Signal · '+x.confidence+'% conf',x.sl,x.tp1)){toast('Paper '+x.side+' opened from signal at the current price '+fmt$(curPrice(pair),DEC[pair])+' (Stop Loss / Take Profit from signal)');document.getElementById('paper').scrollIntoView({behavior:'smooth'})}
 }
+var _paperKey=null; /* v38: structural key of the Paper lists (no live prices) */
+function paperListKey(){
+  try{
+    return JSON.stringify([
+      paper.open.map(function(p){return [p.id,p.pair,p.side,p.lev||1,p.tag,p.usd,p.qty,p.entry,p.sl,p.tp];}),
+      paper.pending.map(function(o){return [o.id,o.pair,o.side,o.lev||1,o.kind,o.tag,o.usd,o.limit,o.sl,o.tp];}),
+      paper.closed.slice(0,50).map(function(p){return [p.pair,p.side,p.usd,p.entry,p.exit,p.pnl,p.tag,p.time];}),
+      paper.orderLog.slice(0,20).map(function(e){return [e.time,e.text];})
+    ]);
+  }catch(e){return null;}
+}
+function updatePaperPrices(){
+  /* v38: refresh only the live price / P&L text in place — the row nodes
+     (and their Close/Edit buttons) are left untouched. */
+  paper.open.forEach(function(p){
+    var row=document.querySelector('[data-pos="'+p.id+'"]');if(!row)return;
+    var price=curPrice(p.pair),pnl=posPnl(p,price),pct=p.usd?pnl/p.usd*100:0,d=coinPrecision(p.pair);
+    var mark=row.querySelector('.pp-mark');if(mark)mark.textContent=fmt$(price,d);
+    var head=row.querySelector('.pp-head');
+    if(head){head.textContent=(pnl>=0?'+':'')+fmt$(pnl)+' ('+(pct>=0?'+':'')+fmt(pct)+'%)';head.className='num pp-head '+(pnl>=0?'up':'down');}
+    var un=row.querySelector('.pp-unreal');
+    if(un){un.textContent=(pnl>=0?'+':'')+fmt$(pnl);un.className='num pp-unreal '+(pnl>=0?'up':'down');}
+  });
+  paper.pending.forEach(function(o){
+    var row=document.querySelector('[data-pend="'+o.id+'"]');if(!row)return;
+    var mark=row.querySelector('.pp-mark');if(mark)mark.textContent=fmt$(curPrice(o.pair),coinPrecision(o.pair));
+  });
+}
+/* v38: mask every money surface while "Hide paper balance" is on. */
+function tpApplyHideBal(){
+  if(typeof tpHideBal==='undefined'||!tpHideBal)return;
+  var dots='\u2022\u2022\u2022\u2022\u2022\u2022';
+  ['acctEquity','fcBal','acctCash','storeBal','opAvail','acctUnreal','acctReal','fcPnl'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.textContent=dots;
+  });
+  var sub=$('fcBalSub');if(sub)sub.textContent='Cash '+dots+' \u00b7 Unreal. '+dots;
+  var ps=$('fcPnlSub');if(ps)ps.textContent='Realized '+dots+' \u00b7 Unreal. '+dots;
+  try{if(typeof tpSyncDrawerBal==='function')tpSyncDrawerBal();}catch(e){}
+}
 function renderPaper(){
   var unreal=paper.open.reduce(function(s,p){return s+posPnl(p,curPrice(p.pair))},0);
   var real=paper.closed.reduce(function(s,p){return s+p.pnl},0);
@@ -1993,12 +2040,18 @@ function renderPaper(){
   var sn=$('storeNote');if(sn)sn.textContent=serverMode?(paper.cash<=0?'Your paper balance is currently '+fmt$(paper.cash)+' — it is saved on the TradePilot server to your Telegram account, so reopening the app keeps it at this amount on any device. Top up with Telegram Stars below to keep trading.':'Your balance is saved on the TradePilot server to your Telegram account — close the app and reopen it, and your remaining balance is still here, on any device. The starter $10,000 is given once only. Stars top-ups you pay for in the bot are credited to this same server balance.'):(paper.cash<=0?'Your paper balance is currently '+fmt$(paper.cash)+' — it stays saved at this amount on this phone when you reopen the app. Top up with Telegram Stars below to keep trading. Open the app inside Telegram and your balance is saved to your account on the server instead.':'Your balance is saved on this phone — reopening the app here keeps your remaining balance, not $10,000. The starter $10,000 is given once only. Open the app inside Telegram and your balance is saved to your account on the server instead.');
   if($('opAvail'))opMeta();
   $('openCount').textContent=paper.open.length?'· '+paper.open.length:'';
+  /* v38: rebuild the lists only when their structure changes; on a
+     plain price tick just update the price / P&L text in place, so a
+     tap on Close/Edit can never land on a replaced button node. */
+  var _pk=paperListKey();
+  if(_pk!==null&&_pk===_paperKey){updatePaperPrices();ordInfo();tpApplyHideBal();return;}
+  _paperKey=_pk;
   $('openList').innerHTML=paper.open.length?paper.open.map(function(p){
     var price=curPrice(p.pair),pnl=posPnl(p,price),pct=pnl/p.usd*100,d=coinPrecision(p.pair);
-    return '<div class="pos"><div class="pos-head"><span class="pair">'+p.pair+'/USDT</span><span class="side '+p.side.toLowerCase()+'">'+p.side+((p.lev||1)>1?' '+(p.lev||1)+'x':'')+'</span><span style="font-size:11.5px;color:var(--dim)">'+p.tag+'</span>'
-      +'<span class="num '+(pnl>=0?'up':'down')+'" style="margin-left:auto;font-weight:700">'+(pnl>=0?'+':'')+fmt$(pnl)+' ('+(pct>=0?'+':'')+fmt(pct)+'%)</span></div>'
+    return '<div class="pos" data-pos="'+p.id+'"><div class="pos-head"><span class="pair">'+p.pair+'/USDT</span><span class="side '+p.side.toLowerCase()+'">'+p.side+((p.lev||1)>1?' '+(p.lev||1)+'x':'')+'</span><span style="font-size:11.5px;color:var(--dim)">'+p.tag+'</span>'
+      +'<span class="num pp-head '+(pnl>=0?'up':'down')+'" style="margin-left:auto;font-weight:700">'+(pnl>=0?'+':'')+fmt$(pnl)+' ('+(pct>=0?'+':'')+fmt(pct)+'%)</span></div>'
       +'<div class="pos-grid"><div><div class="k">Size</div>'+fmt$(p.usd)+'</div><div><div class="k">Qty</div><span class="num">'+fmt(p.qty,4)+'</span></div><div><div class="k">Entry</div><span class="num">'+fmt$(p.entry,d)+'</span></div>'
-      +'<div><div class="k">Mark Price</div><span class="num">'+fmt$(price,d)+'</span></div><div><div class="k">Unrealized</div><span class="num '+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+fmt$(pnl)+'</span></div>'
+      +'<div><div class="k">Mark Price</div><span class="num pp-mark">'+fmt$(price,d)+'</span></div><div><div class="k">Unrealized</div><span class="num pp-unreal '+(pnl>=0?'up':'down')+'">'+(pnl>=0?'+':'')+fmt$(pnl)+'</span></div>'
       +'<div><div class="k">Stop Loss</div><span class="num down">'+(p.sl!=null?fmt$(p.sl,d):'—')+'</span></div><div><div class="k">Take Profit</div><span class="num up">'+(p.tp!=null?fmt$(p.tp,d):'—')+'</span></div>'
       +'<div><button class="btn" data-edit="'+p.id+'" style="padding:5px 12px;min-height:32px">Edit SL/TP</button> <button class="btn" data-close="'+p.id+'" style="padding:5px 12px;min-height:32px">Close</button></div></div></div>';
   }).join(''):'<div class="empty">No open paper positions. Place an order above, or tap “Take as paper trade” on an active signal.</div>';
@@ -2009,8 +2062,8 @@ function renderPaper(){
     $('pendCount').textContent=paper.pending.length?'· '+paper.pending.length:'';
     pl.innerHTML=paper.pending.length?paper.pending.map(function(o){
       var d=coinPrecision(o.pair);
-      return '<div class="pos"><div class="pos-head"><span class="pair">'+o.pair+'/USDT</span><span class="side '+o.side.toLowerCase()+'">'+o.side+((o.lev||1)>1?' '+(o.lev||1)+'x':'')+' · '+((o.kind||'limit')==='stop'?'Stop':'Limit')+'</span><span style="font-size:11.5px;color:var(--dim)">'+o.tag+'</span></div>'
-        +'<div class="pos-grid"><div><div class="k">Size</div>'+fmt$(o.usd)+'</div><div><div class="k">Limit Price</div><span class="num">'+fmt$(o.limit,d)+'</span></div><div><div class="k">Mark Price</div><span class="num">'+fmt$(curPrice(o.pair),d)+'</span></div>'
+      return '<div class="pos" data-pend="'+o.id+'"><div class="pos-head"><span class="pair">'+o.pair+'/USDT</span><span class="side '+o.side.toLowerCase()+'">'+o.side+((o.lev||1)>1?' '+(o.lev||1)+'x':'')+' · '+((o.kind||'limit')==='stop'?'Stop':'Limit')+'</span><span style="font-size:11.5px;color:var(--dim)">'+o.tag+'</span></div>'
+        +'<div class="pos-grid"><div><div class="k">Size</div>'+fmt$(o.usd)+'</div><div><div class="k">Limit Price</div><span class="num">'+fmt$(o.limit,d)+'</span></div><div><div class="k">Mark Price</div><span class="num pp-mark">'+fmt$(curPrice(o.pair),d)+'</span></div>'
         +'<div><div class="k">Stop Loss</div><span class="num down">'+(o.sl!=null?fmt$(o.sl,d):'—')+'</span></div><div><div class="k">Take Profit</div><span class="num up">'+(o.tp!=null?fmt$(o.tp,d):'—')+'</span></div>'
         +'<div><button class="btn" data-cancelpend="'+o.id+'" style="padding:5px 12px;min-height:32px">Cancel</button></div></div></div>';
     }).join(''):'<div class="empty">No pending limit orders.</div>';
@@ -2033,7 +2086,7 @@ function renderPaper(){
       return '<div style="display:flex;gap:8px;padding:8px 2px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)"><span style="color:var(--dim);white-space:nowrap">'+fmtTime(e.time)+' IST</span><span>'+e.text+'</span></div>';
     }).join(''):'<div class="empty">No orders yet — your order history will appear here.</div>';
   }
-  ordInfo();
+  ordInfo();tpApplyHideBal();
 }
 function ordInfo(){
   var pair=$('ordPair').value,amt=parseFloat($('ordAmt').value)||0,price=curPrice(pair);
@@ -2071,7 +2124,7 @@ $('ordSell').parentNode.after(placeBtn);
 $('ordPair').addEventListener('change',function(){setPair($('ordPair').value)});
 $('ordAmt').addEventListener('input',ordInfo);
 Array.prototype.forEach.call(document.querySelectorAll('#ordQuick button'),function(b){b.addEventListener('click',function(){
-  $('ordAmt').value=Math.max(10,Math.floor(paper.cash*(+b.getAttribute('data-pct'))/100));ordInfo();
+  $('ordAmt').value=pctAmt(+b.getAttribute('data-pct'));ordInfo();
 })});
 function placeOrder(){
   var amt=parseFloat($('ordAmt').value)||0;
@@ -2107,6 +2160,7 @@ function opMeta(){
   var tg=$('opTypeTag');if(tg)tg.textContent='Paper · '+opType;
   var pl=$('opPriceLab');if(pl)pl.textContent=opType==='Limit'?'Limit Price (USDT)':opType==='Stop'?'Trigger Price (USDT)':'Price (USDT)';
   Array.prototype.forEach.call(document.querySelectorAll('#opLev button'),function(btn){btn.className=+btn.getAttribute('data-lev')===opLev?'on-lev':''});
+  tpApplyHideBal();
 }
 function syncOrderPanel(){
   if(!$('opPair'))return;
@@ -2119,9 +2173,13 @@ function syncOrderPanel(){
   opMeta();
 }
 function opSetSide(side){opSide=side;opMeta()}
+/* v38: quick-percent amounts are capped at the cash actually available
+   — never forced up to $10 (with $0.58 cash the old Math.max(10, ...)
+   made every quick tap fail at submit). */
+function pctAmt(pct){return Math.floor(paper.cash*pct/100*100)/100;}
 function opSetPct(pct){
   pct=Math.max(0,Math.min(100,pct));
-  $('opAmt').value=Math.max(10,Math.floor(paper.cash*pct/100));
+  $('opAmt').value=pctAmt(pct);
   $('opRange').value=pct;opMeta();
 }
 $('indToggle').addEventListener('click',function(){
@@ -2134,11 +2192,25 @@ $('opSell').addEventListener('click',function(){opSetSide('SELL')});
 $('opAmt').addEventListener('input',opMeta);
 $('opPrice').addEventListener('input',opMeta);
 Array.prototype.forEach.call(document.querySelectorAll('#opPcts button'),function(b){b.addEventListener('click',function(){opSetPct(+b.getAttribute('data-pct'))})});
-$('opRange').addEventListener('input',function(){var pct=+this.value;$('opAmt').value=Math.max(10,Math.floor(paper.cash*pct/100));opMeta()});
+$('opRange').addEventListener('input',function(){var pct=+this.value;$('opAmt').value=pctAmt(pct);opMeta()});
 $('opTypeMkt').addEventListener('click',function(){opSetType('Market')});
 $('opTypeLmt').addEventListener('click',function(){opSetType('Limit')});
 $('opTypeStp').addEventListener('click',function(){opSetType('Stop')});
 Array.prototype.forEach.call(document.querySelectorAll('#opLev button'),function(btn){btn.addEventListener('click',function(){opSetLev(+btn.getAttribute('data-lev'))})});
+/* v38: Stop Loss / Take Profit must sit on the correct side of the
+   entry price — a BUY with SL above entry (or a SELL with SL below it)
+   would trigger instantly or never trigger at all. */
+function slTpOk(side,entry,sl,tp){
+  if(isFinite(sl)&&sl>0){
+    if(side==='BUY'&&sl>=entry){toast('For a BUY, Stop Loss must be below the entry price');return false;}
+    if(side==='SELL'&&sl<=entry){toast('For a SELL, Stop Loss must be above the entry price');return false;}
+  }
+  if(isFinite(tp)&&tp>0){
+    if(side==='BUY'&&tp<=entry){toast('For a BUY, Take Profit must be above the entry price');return false;}
+    if(side==='SELL'&&tp>=entry){toast('For a SELL, Take Profit must be below the entry price');return false;}
+  }
+  return true;
+}
 $('opSubmit').addEventListener('click',function(){
   var amt=parseFloat($('opAmt').value)||0;
   var sl=parseFloat($('opSL').value),tp=parseFloat($('opTP').value);
@@ -2148,11 +2220,14 @@ $('opSubmit').addEventListener('click',function(){
     if(!isFinite(lim)||lim<=0){toast(opType==='Stop'?'Enter a trigger price first':'Enter a limit price first');return}
     if(!isFinite(amt)||amt<10){toast('Minimum paper order is $10');return}
     if(amt>paper.cash){toast('Not enough virtual cash. Available: '+fmt$(paper.cash));return}
+    if(!slTpOk(opSide,lim,sl,tp))return;
     paper.pending.push({id:paper.seq++,pair:state.pair,side:opSide,usd:amt,limit:lim,kind:kind,lev:opLev,sl:(isFinite(sl)&&sl>0)?sl:null,tp:(isFinite(tp)&&tp>0)?tp:null,tag:'Chart '+opType.toLowerCase(),time:Date.now()});
     logOrder((opType==='Stop'?'Stop':'Limit')+' '+opSide+' '+state.pair+'/USDT placed · '+fmt$(amt)+(opLev>1?' · '+opLev+'x':'')+' @ '+fmt$(lim,coinPrecision(state.pair)));
     savePaper();renderPaper();
     toast((opType==='Stop'?'Stop':'Limit')+' '+opSide+' placed · '+fmt$(amt)+' of '+state.pair+'/USDT at '+fmt$(lim,coinPrecision(state.pair)));
   }else{
+    var mktEntry=curPrice(state.pair);
+    if(isFinite(mktEntry)&&mktEntry>0&&!slTpOk(opSide,mktEntry,sl,tp))return;
     if(openPos(state.pair,opSide,amt,'Chart order',sl,tp,opLev))toast('Paper '+opSide+' opened · '+fmt$(amt)+' of '+state.pair+'/USDT at the current price'+(opLev>1?' · '+opLev+'x':''));
   }
   opMeta();
@@ -2171,6 +2246,7 @@ function closeEditSLTP(){editPosId=null;$('editOverlay').classList.remove('open'
 function saveEditSLTP(){
   var p=paper.open.find(function(x){return x.id===editPosId});if(!p){closeEditSLTP();return}
   var sl=parseFloat($('editSL').value),tp=parseFloat($('editTP').value);
+  if(!slTpOk(p.side,p.entry,sl,tp))return;
   p.sl=(isFinite(sl)&&sl>0)?sl:null;
   p.tp=(isFinite(tp)&&tp>0)?tp:null;
   logOrder('SL/TP updated · '+p.side+' '+p.pair+'/USDT · SL '+(p.sl!=null?fmt$(p.sl,coinPrecision(p.pair)):'none')+' · TP '+(p.tp!=null?fmt$(p.tp,coinPrecision(p.pair)):'none'));
@@ -2249,6 +2325,12 @@ $('buyConfirm').addEventListener('click',function(){
   $('buyNote').textContent='Already paid? Tap Done, close the app and reopen it — your updated balance loads from the server.';
 });
 
+/* v38: route the invoice link through Telegram's opener — a plain <a>
+   does nothing inside the WebView, so without this the Stars payment
+   dead-ends after Confirm. */
+var buyOpenLink=$('buyOpenBot');
+if(buyOpenLink)buyOpenLink.addEventListener('click',function(e){e.preventDefault();openSupportLink(buyOpenLink.href);});
+
 /* tab bar active state */
 var tabs=document.querySelectorAll('.tabbar a');
 var secs=['dashboard','chart','signals','ai','paper','store','support'];
@@ -2285,7 +2367,7 @@ var marketRefreshTimer=null;
 var candleRequestToken=0;
 var lastPricePollAt=0;
 var searchQuery='';
-var showAllMarkets=false; /* v36: Markets list collapsed by default */
+var showAllMarkets=false; /* v38: Markets list collapsed by default */
 var marketReady=false;
 var TF_SEC={'1m':60,'5m':300,'15m':900,'1h':3600,'4h':14400,'1d':86400,'1w':604800,'1M':2592000};
 
@@ -2345,7 +2427,7 @@ function renderMarkets(){
     return sym.indexOf(query)>=0||safeCoinName(sym).toUpperCase().indexOf(query)>=0||(coinMeta[sym].symbol||'').indexOf(query)>=0;
   });
   var el=$('mktRows');
-  /* v36: collapsed by default — watchlist pairs first, then the top 10
+  /* v38: collapsed by default — watchlist pairs first, then the top 10
      pairs by 24h volume, so the page never grows to 531 rows. Search
      still searches all pairs; "Show all" expands the full list. */
   var displayed=filtered;
@@ -2564,7 +2646,7 @@ function renderFloatCards(){
     }else{
       $('fcSigSub').textContent=engineSignals===null?'Signal server unreachable':'No engine signals yet';
     }
-    /* 4. Market Sentiment — Fear & Greed snapshot already in the dashboard (static) */
+    /* 4. Market Sentiment — Fear & Greed, live from alternative.me (see fetchFearGreed) */
     /* 5. Trending Coins — real, top 24h gainers from live Binance tickers */
     var rows=(typeof marketRows!=='undefined'?marketRows:[]).slice();
     rows.sort(function(a,b){return ((SNAP[b]&&SNAP[b].c)||0)-((SNAP[a]&&SNAP[a].c)||0)});
@@ -2583,6 +2665,7 @@ function renderFloatCards(){
     var closed=(typeof paper!=='undefined'&&paper.closed)?paper.closed.length:0;
     $('fcWinSub').textContent=closed?closed+' closed paper trades':'No closed trades yet';
     renderAIInsight();
+    tpApplyHideBal();
   }catch(e){}
 }
 function renderSignals(){
@@ -2617,7 +2700,7 @@ function curPrice(sym){return SNAP[sym]&&SNAP[sym].p||0;}
 
 $('coinSearch').addEventListener('input',function(){searchQuery=this.value;renderMarkets();});
 
-/* v36: Markets "Show all" toggle + "View chart" jump button. */
+/* v38: Markets "Show all" toggle + "View chart" jump button. */
 try{
   var _mktToggle=$('mktToggle');
   if(_mktToggle)_mktToggle.addEventListener('click',function(){showAllMarkets=!showAllMarkets;renderMarkets();});
@@ -2626,21 +2709,37 @@ try{
 }catch(e){}
 
 /* ---------- init ---------- */
-segUI();initCharts();renderPaper();loadPaper();syncServerBalance();syncOrderPanel();
-$('chartSrc').textContent='Connecting to Binance OHLC candle feed…';
-fetchEngineSignals();setInterval(function(){deferRender('signals',fetchEngineSignals);},30000);
-renderFloatCards();renderAIInsight();setInterval(function(){deferRender('floatCards',renderFloatCards);},30000);
-updateMarketMeta().then(function(){
-  connectSelectedTicker();fetchSelectedPrice();fetchMarketTickers();
-  pricePollTimer=setInterval(function(){if(!activeSocket||activeSocket.readyState!==1)deferRender('price',fetchSelectedPrice);},1000);
-  marketRefreshTimer=setInterval(function(){deferRender('tickers',fetchMarketTickers);},30000);
-  fetchLiveCandles();
-}).catch(function(err){
-  $('coinCount').textContent='Could not load Binance spot markets';
-  $('mktRows').innerHTML='<div class="empty">Binance market list is temporarily unavailable. Check your connection and reload the app.</div>';
-  $('liveNote').textContent='Binance connection unavailable';
-  console.error('TradePilot market bootstrap failed',err);
-});
+/* v38: guard every boot step so one failure (e.g. a throwing chart
+   library) cannot kill the whole app. */
+function tpBoot(fn){try{fn();}catch(e){try{console.error('TradePilot boot step failed',e);}catch(e2){}}}
+tpBoot(segUI);tpBoot(initCharts);tpBoot(renderPaper);tpBoot(loadPaper);tpBoot(syncServerBalance);tpBoot(syncOrderPanel);
+tpBoot(function(){$('chartSrc').textContent='Connecting to Binance OHLC candle feed…';});
+tpBoot(fetchEngineSignals);setInterval(function(){deferRender('signals',fetchEngineSignals);},30000);
+tpBoot(renderFloatCards);tpBoot(renderAIInsight);setInterval(function(){deferRender('floatCards',renderFloatCards);},30000);
+tpBoot(fetchFearGreed);setInterval(function(){deferRender('fearGreed',fetchFearGreed);},1800000);
+/* v38: retry the market bootstrap — one transient blip at load used to
+   leave prices dead until reload. */
+var mktBootTries=0;
+function startMarketBoot(){
+  updateMarketMeta().then(function(){
+    connectSelectedTicker();fetchSelectedPrice();fetchMarketTickers();
+    pricePollTimer=setInterval(function(){if(!activeSocket||activeSocket.readyState!==1)deferRender('price',fetchSelectedPrice);},1000);
+    marketRefreshTimer=setInterval(function(){deferRender('tickers',fetchMarketTickers);},30000);
+    fetchLiveCandles();
+  }).catch(function(err){
+    mktBootTries++;
+    console.error('TradePilot market bootstrap failed',err);
+    $('mktRows').innerHTML='<div class="empty">Binance market list is temporarily unavailable. Check your connection and reload the app.</div>';
+    if(mktBootTries<4){
+      $('liveNote').textContent='Binance connection unavailable — retrying…';
+      setTimeout(startMarketBoot,10000);
+    }else{
+      $('coinCount').textContent='Could not load Binance spot markets';
+      $('liveNote').textContent='Binance connection unavailable';
+    }
+  });
+}
+tpBoot(startMarketBoot);
 
 /* ---- Premium motion pack JS (27 Nov 2026) — inside IIFE, runs after all defs ---- */
 (function(){
@@ -2718,6 +2817,27 @@ updateMarketMeta().then(function(){
   function aiLiveList(){try{return (typeof engineSignals!=='undefined'&&engineSignals)?engineSignals.map(mapEngineSignal):[]}catch(e){return[]}}
   function aiNowIST(){try{return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date())}catch(e){return ''}}
   function aiDirTxt(c){return (c>=0?'up ':'down ')+fmt(Math.abs(c),2)+'%'}
+  var fearGreed=null; /* v38: live Fear & Greed from alternative.me (null until fetched) */
+  function fgLabel(v){return v<25?'Extreme Fear':v<45?'Fear':v<55?'Neutral':v<75?'Greed':'Extreme Greed';}
+  function fgColor(v){return v<25?'#ff8296':v<45?'#ffb454':v<55?'#e8d9a0':'#7ddba3';}
+  function applyFearGreed(){
+    if(!fearGreed)return;
+    var v=fearGreed.value,lab=fearGreed.label;
+    var cv=$('fgCardVal');if(cv){cv.textContent=v+' \u00b7 '+lab;cv.style.color=fgColor(v);}
+    var cs=$('fgCardSub');if(cs)cs.textContent='Fear & Greed \u00b7 live';
+    var fv=$('fgCellVal');if(fv){fv.textContent=v+' \u00b7 '+lab;fv.style.color=fgColor(v);}
+    var g=$('fgGauge');if(g)g.style.left=v+'%';
+  }
+  function fetchFearGreed(){
+    return fetch('https://api.alternative.me/fng/?limit=1').then(function(r){if(!r.ok)throw new Error('fng '+r.status);return r.json();}).then(function(d){
+      var x=d&&d.data&&d.data[0];
+      var v=x?parseInt(x.value,10):NaN;
+      if(!isFinite(v))return;
+      fearGreed={value:v,label:x.value_classification||fgLabel(v)};
+      applyFearGreed();
+      try{renderAIInsight();}catch(e){}
+    }).catch(function(){/* live Fear & Greed unavailable — keep the last value (or none); never break the app */});
+  }
   function renderAIInsight(){
     try{
       var txt=$('aiInsightText'),foot=$('aiInsightFoot');
@@ -2745,7 +2865,7 @@ updateMarketMeta().then(function(){
         var d=coinPrecision(n.pair.split('/')[0]);
         sigLine='The newest engine signal is <b>'+n.side+' '+n.pair.split('/')[0]+'</b> at <b>'+fmt$(n.entry,d)+'</b> (RSI '+(n.rsi!=null?fmt(n.rsi,2):'\u2014')+', confidence '+n.confidence+'%).';
       }
-      html+='<br><br>'+sigLine+' Market sentiment is <b>Extreme Fear (11)</b> (snapshot 25 Nov).<br><br>This is automated analysis from live data \u2014 it explains what the market is doing, it does not predict prices.';
+      html+='<br><br>'+sigLine+(fearGreed?(' Market sentiment is <b>'+fearGreed.label+' ('+fearGreed.value+')</b> (live, alternative.me).'):'')+'<br><br>This is automated analysis from live data \u2014 it explains what the market is doing, it does not predict prices.';
       txt.innerHTML=html;
       if(foot)foot.textContent='Updated '+aiNowIST()+' IST \u00b7 Sources: Binance live prices, C++ engine signals, Fear & Greed Index. Not financial advice.';
     }catch(e){}
@@ -2806,7 +2926,7 @@ updateMarketMeta().then(function(){
     }
     return 'I can answer about prices, latest signals, trend, RSI, your paper balance, Stars, or support. Try one of the suggestions below.';
   }
-  /* Scroll-to-latest pill for the Ask AI chat (v36) */
+  /* Scroll-to-latest pill for the Ask AI chat (v38) */
   /* New messages scroll the log only if the user was already at
      the newest message — never yank them away while they read
      older messages. The small gold "Latest" pill appears only
@@ -2848,6 +2968,43 @@ updateMarketMeta().then(function(){
     var d=document.createElement('div');d.className='msg user';
     var tm2=document.createElement('div');tm2.textContent=text;d.appendChild(tm2);
     var tm=document.createElement('div');tm.className='m-time';tm.textContent=aiNowIST();d.appendChild(tm);
+    log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
+  }
+  function aiStripTags(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+  /* v38: render AI/local text with an allowlist sanitizer instead of raw
+     innerHTML. Only <b>, <br> and <span class="up|down"> survive — the
+     formatting aiAnswer builds — everything else becomes plain text.
+     (aiChatAddAISafe stays for plain-text server/mic messages.) */
+  function aiChatAddAISafeHtml(html){
+    var log=$('aiChatLog');if(!log)return;
+    var stick=aiChatAtBottom();
+    var d=document.createElement('div');d.className='msg ai';
+    var body=document.createElement('div');
+    var tmp=document.createElement('div');
+    tmp.innerHTML=String(html||'');
+    (function clean(node){
+      var kids=Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function(ch){
+        if(ch.nodeType===3)return;
+        if(ch.nodeType!==1){node.removeChild(ch);return;}
+        var tag=ch.tagName.toLowerCase();
+        if(tag==='b'||tag==='strong'||tag==='br'){
+          if(tag==='br')return;
+          ch.removeAttribute('class');ch.removeAttribute('style');
+          clean(ch);return;
+        }
+        if(tag==='span'){
+          var c=ch.getAttribute('class');
+          ch.removeAttribute('class');ch.removeAttribute('style');
+          if(c==='up'||c==='down')ch.setAttribute('class',c);
+          clean(ch);return;
+        }
+        node.replaceChild(document.createTextNode(ch.textContent),ch);
+      });
+    })(tmp);
+    while(tmp.firstChild)body.appendChild(tmp.firstChild);
+    d.appendChild(body);
+    var tm=document.createElement('div');tm.className='m-time';tm.textContent='TradePilot AI \u00b7 live data';d.appendChild(tm);
     log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
   }
   function aiChatAddAI(html){
@@ -2899,7 +3056,7 @@ updateMarketMeta().then(function(){
     var tm=document.createElement('div');tm.className='m-time';tm.textContent='TradePilot AI \u00b7 live data';d.appendChild(tm);
     log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
   }
-  /* Ask AI photo / video attach (v36) — pick in the composer, type, then
+  /* Ask AI photo / video attach (v38) — pick in the composer, type, then
      send photo + message together. Up to 3 photos, or 1 video (3 frames). */
   var aiPendingItems=[]; /* composer: {kind:'photo',data,mime,thumb} or {kind:'video',frames,thumb} */
   var aiLastImages=[];   /* last sent images, re-sent with follow-up questions */
@@ -2936,16 +3093,6 @@ updateMarketMeta().then(function(){
     var stick=aiChatAtBottom();
     var d=document.createElement('div');d.className='msg sys';
     d.appendChild(document.createTextNode(text));
-    log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
-  }
-  function aiChatAddUserMedia(thumbDataUrl,caption){
-    var log=$('aiChatLog');if(!log)return;
-    var stick=aiChatAtBottom();
-    var d=document.createElement('div');d.className='msg user';
-    var im=document.createElement('img');im.className='ai-thumb';im.src=thumbDataUrl;im.alt='Attached photo';
-    d.appendChild(im);
-    if(caption){var cp=document.createElement('div');cp.textContent=caption;d.appendChild(cp);}
-    var tm=document.createElement('div');tm.className='m-time';tm.textContent=aiNowIST();d.appendChild(tm);
     log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
   }
   function aiDownscaleImage(file){
@@ -3044,7 +3191,7 @@ updateMarketMeta().then(function(){
       });
     }
   }catch(e){}
-  /* Voice input + spoken answers v36 */
+  /* Voice input + spoken answers v38 */
   var tpVoiceSpeak=true;
   try{tpVoiceSpeak=localStorage.getItem('tpVoiceSpeak')!=='0';}catch(e){}
   function tpSpeak(text){
@@ -3082,7 +3229,7 @@ updateMarketMeta().then(function(){
     if(aiMicBtn&&aiMicInput){
       if(!tpSR){
         aiMicBtn.addEventListener('click',function(){
-          try{aiChatAddAI('Voice input is not available in this browser. Try opening the app in Chrome.');}catch(e){}
+          try{aiChatAddAISafe('Voice input is not available in this browser. Try opening the app in Chrome.');}catch(e){}
         });
       }else{
         var tpRec=null,tpListening=false;
@@ -3090,7 +3237,8 @@ updateMarketMeta().then(function(){
           if(tpListening&&tpRec){try{tpRec.stop();}catch(e){}return;}
           try{
             tpRec=new tpSR();
-            tpRec.lang='en-US';tpRec.continuous=false;tpRec.interimResults=true;
+            var tpMicLangTried=false;
+            tpRec.lang='hi-IN';tpRec.continuous=false;tpRec.interimResults=true;
             var tpFinal='';
             tpRec.onresult=function(ev){
               var interim='';
@@ -3101,15 +3249,19 @@ updateMarketMeta().then(function(){
               aiMicInput.value=(tpFinal+interim).trim();
             };
             tpRec.onerror=function(ev){
-              tpListening=false;aiMicBtn.classList.remove('listening');
               var err=(ev&&ev.error)||'unknown';
+              if(err==='language-not-supported'&&!tpMicLangTried){
+                tpMicLangTried=true;
+                try{tpRec.lang='en-US';tpRec.start();return;}catch(e){}
+              }
+              tpListening=false;aiMicBtn.classList.remove('listening');
               if(err==='aborted')return;
               var msg;
               if(err==='not-allowed'||err==='service-not-allowed')msg='Microphone blocked ('+err+').';
               else if(err==='no-speech')msg="Didn't hear anything. Tap the mic and try again.";
               else if(err==='network')msg='Voice input failed (network). Check your connection and try again.';
               else msg='Voice input failed ('+err+').';
-              try{aiChatAddAI(msg);}catch(e){}
+              try{aiChatAddAISafe(msg);}catch(e){}
             };
             tpRec.onend=function(){
               tpListening=false;aiMicBtn.classList.remove('listening');
@@ -3120,17 +3272,52 @@ updateMarketMeta().then(function(){
             tpListening=true;aiMicBtn.classList.add('listening');
           }catch(e){
             tpListening=false;aiMicBtn.classList.remove('listening');
-            try{aiChatAddAI('Voice input failed ('+((e&&e.message)||'error')+').');}catch(e2){}
+            try{aiChatAddAISafe('Voice input failed ('+((e&&e.message)||'error')+').');}catch(e2){}
           }
         });
       }
     }
   }catch(e){}
+  /* v38: only re-send the remembered photo when the follow-up actually
+     refers to it. Before v38 every text-only follow-up re-sent the photo,
+     so the AI re-described it instead of answering the message. */
+  function aiRefersToPhoto(text){
+    var t=' '+String(text||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+    if(!t.trim())return false;
+    function has(w){return t.indexOf(' '+w+' ')!==-1;}
+    function hasPhrase(p){return t.indexOf(' '+p+' ')!==-1;}
+    /* Strong words: on their own they mean the photo/signal just shared. */
+    var strong=['photo','image','pic','picture','screenshot','foto','signal','chart','ye','yeh','iska','iske','iski','isme','isko','usme','uska','uski','dikh','wala','wali','entry','sl','tp','stoploss','takeprofit'];
+    for(var i=0;i<strong.length;i++){if(has(strong[i]))return true;}
+    if(hasPhrase('stop loss')||hasPhrase('take profit')||hasPhrase('about it')||hasPhrase('is baare')||hasPhrase('iske baare')||hasPhrase('uske baare'))return true;
+    /* Weak words (is / this / that / it / batao): only with Hinglish
+       context, so "What is BTC price?" and "Is BTC bullish?" stay text-only. */
+    var weak=['is','this','that','it','batao'];
+    var hing=['kya','ka','ki','ke','hai','me','mein','batao','hua','tha','ye','yeh'];
+    var w=false,h=false;
+    for(var j=0;j<weak.length;j++){if(has(weak[j])){w=true;break;}}
+    if(!w)return false;
+    for(var k=0;k<hing.length;k++){if(has(hing[k])){h=true;break;}}
+    if(h)return true;
+    if((has('this')||has('that')||has('it'))&&has('what'))return true;
+    return false;
+  }
+  function aiSyncPhotoChip(){
+    var c=$('aiPhotoChip');if(!c)return;
+    c.hidden=!aiLastImages.length;
+  }
+  try{
+    var aiPhotoForgetBtn=$('aiPhotoForgetBtn');
+    if(aiPhotoForgetBtn)aiPhotoForgetBtn.addEventListener('click',function(){
+      try{aiLastImages=[];aiLastIsVideo=false;}catch(e){}
+      aiSyncPhotoChip();
+    });
+  }catch(e){}
   function askAI(q){
     var query=String(q||'').trim();
-    /* v36: fresh attach from the composer, else the remembered images
-       from the last photo/video sent this session, so follow-up
-       questions can still refer to the photo. */
+    /* v38: fresh attach from the composer, else the remembered images
+       ONLY if this follow-up refers to the photo (see aiRefersToPhoto).
+       Plain follow-ups stay text-only. */
     var freshItems=[];
     try{freshItems=aiPendingItems.splice(0,aiPendingItems.length);aiRenderAttachPreview();}catch(e){freshItems=[];}
     var freshIsVideo=freshItems.some(function(it){return it.kind==='video';});
@@ -3140,8 +3327,12 @@ updateMarketMeta().then(function(){
       else imgs.push({data:it.data,mime:it.mime});
     });
     var freshHadImages=imgs.length>0;
-    if(freshHadImages){try{aiLastImages=imgs.slice();aiLastIsVideo=freshIsVideo;}catch(e){}}
-    else{try{imgs=aiLastImages.slice();}catch(e){imgs=[];}}
+    if(freshHadImages){try{aiLastImages=imgs.slice();aiLastIsVideo=freshIsVideo;}catch(e){}aiSyncPhotoChip();}
+    /* v38: re-send the remembered photo ONLY when this follow-up refers
+       to it (e.g. "is signal ka SL kya hai?"). Plain replies like
+       "Haa Pata Chal Gaya" stay text-only, so the AI answers the
+       message instead of re-describing the photo. */
+    else if(aiRefersToPhoto(query)){try{imgs=aiLastImages.slice();}catch(e){imgs=[];}}
     var isVideo=freshHadImages?freshIsVideo:aiLastIsVideo;
     var thumbs=[];
     freshItems.forEach(function(it){thumbs.push(it.thumb);});
@@ -3158,14 +3349,14 @@ updateMarketMeta().then(function(){
         aiChatRemoveTyping(typing);
         var reply='';
         try{reply=aiAnswer(query.toLowerCase());}catch(e){reply='Sorry, something went wrong. Please try again.';}
-        try{aiChatAddAI(reply);}catch(e){}
-        try{tpSpeak(reply);}catch(e){}
+        try{aiChatAddAISafeHtml(reply);}catch(e){}
+        try{tpSpeak(aiStripTags(reply));}catch(e){}
       }
       function finishRemote(text){
         if(done)return;done=true;
         aiChatRemoveTyping(typing);
         try{aiChatAddAISafe(text);}catch(e){}
-        try{tpSpeak(text);}catch(e){}
+        try{tpSpeak(aiStripTags(text));}catch(e){}
       }
       var hadImages=imgs.length>0;
       var imageNoteShown=false;
@@ -3218,7 +3409,7 @@ updateMarketMeta().then(function(){
     renderAIInsight();
   }catch(e){}
 
-  /* Legal collapsible rows v36 */
+  /* Legal collapsible rows v38 */
   try{
     document.querySelectorAll('.risk-coll .risk-head').forEach(function(btn){
       btn.addEventListener('click',function(){
@@ -3231,7 +3422,7 @@ updateMarketMeta().then(function(){
     });
   }catch(e){}
 
-  /* Hamburger menu + drawer v36 */
+  /* Hamburger menu + drawer v38 */
   try{
     var tpDrawer=document.getElementById('tpDrawer'),
         tpBackdrop=document.getElementById('tpBackdrop'),
@@ -3241,6 +3432,7 @@ updateMarketMeta().then(function(){
         tpSettingsOverlay=document.getElementById('tpSettingsOverlay'),
         tpDataOverlay=document.getElementById('tpDataOverlay');
     var tpHideBal=false, tpHiddenBalVal='';
+    try{tpHideBal=localStorage.getItem('tpHideBal')==='1';}catch(e){}
     function tpSyncDrawerBal(){
       var eq=document.getElementById('acctEquity');
       if(tpDrawerBal&&eq)tpDrawerBal.textContent=tpHideBal?'\u2022\u2022\u2022\u2022\u2022\u2022':eq.textContent;
@@ -3304,20 +3496,27 @@ updateMarketMeta().then(function(){
       var on=tpTglHide.getAttribute('aria-checked')!=='true';
       tpTglHide.setAttribute('aria-checked',on?'true':'false');
       tpHideBal=on;
-      var eq=document.getElementById('acctEquity'),fc=document.getElementById('fcBal');
+      try{localStorage.setItem('tpHideBal',on?'1':'0');}catch(e){}
       if(on){
-        if(eq){tpHiddenBalVal=eq.textContent;eq.textContent='\u2022\u2022\u2022\u2022\u2022\u2022';}
-        if(fc)fc.textContent='\u2022\u2022\u2022\u2022\u2022\u2022';
+        var eq=document.getElementById('acctEquity');
+        if(eq)tpHiddenBalVal=eq.textContent;
+        tpApplyHideBal();
       }else{
-        if(eq&&tpHiddenBalVal)eq.textContent=tpHiddenBalVal;
+        try{renderPaper();}catch(e){}
+        try{opMeta();}catch(e){}
         try{renderFloatCards();}catch(e){}
       }
       tpSyncDrawerBal();
     });
     tpSyncDrawerBal();
+    /* v38: restore the saved hide-balance choice on every open. */
+    if(tpHideBal){
+      if(tpTglHide)tpTglHide.setAttribute('aria-checked','true');
+      tpApplyHideBal();
+    }
   }catch(e){ /* drawer only - never break trading */ }
 
-/* ---- Live voice call with Aria v36 (29 Nov 2026) ----
+/* ---- Live voice call with Aria v38 (29 Nov 2026) ----
    Ported faithfully from the proven live-call preview (same flow that
    worked on a real phone call). Flow: Call tap -> POST /liveToken
    (ephemeral token, single use) -> Gemini Live API via @google/genai
@@ -3377,7 +3576,7 @@ updateMarketMeta().then(function(){
   var newsInt = null;           // periodic news refresh during the call (every 10 min)
   var resumeWatchInt = null;    // 1s AudioContext resume watchdog during a call
   var openBubble = null;        // { role, textEl, text }
-  var recentBubbles = [];       // last few closed bubbles: { role, text, at } — dedupe guard (v36)
+  var recentBubbles = [];       // last few closed bubbles: { role, text, at } — dedupe guard (v38)
   var turnSawAiText = false;
   var turnSawAudio = false;
   var turnNoteShown = false;
@@ -3477,12 +3676,12 @@ updateMarketMeta().then(function(){
     return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  // ---- Conversation in the Ask AI chat (v36) ----
+  // ---- Conversation in the Ask AI chat (v38) ----
   // The live call conversation lands in the Ask AI chat log (#aiChatLog),
   // message by message, exactly like a normal text chat — the same bubbles
   // the text Ask AI uses. The call panel has no transcript box anymore.
   var chatLogEl = document.getElementById("aiChatLog");
-  // ---- Dedupe guard (v36): exactly ONE bubble per turn ----
+  // ---- Dedupe guard (v38): exactly ONE bubble per turn ----
   // The same turn sometimes arrives twice — streamed, then re-sent
   // after turnComplete, or replayed after a reconnect — and the
   // user saw the identical reply twice. Every closed bubble is
@@ -3976,7 +4175,7 @@ updateMarketMeta().then(function(){
     return audioCtx && playhead > audioCtx.currentTime + 0.05;
   }
 
-  // ---- Noise gate for input transcriptions (v36) ----
+  // ---- Noise gate for input transcriptions (v38) ----
   // Background voices and noise often transcribe as a single stray
   // word or a fragment in a random language ("Dr. Salim", a lone
   // Chinese word). Those never become chat messages. Clear short
