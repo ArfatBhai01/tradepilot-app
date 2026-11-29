@@ -1316,13 +1316,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v41.10<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v41.11<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.10</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.11</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -1995,7 +1995,14 @@ function syncServerBalance(){
            P&L stays local, and $0 stays $0. */
         var srv=d.balance;
         if(typeof paper.lastServer!=='number'||!isFinite(paper.lastServer)){
-          paper.cash=srv;
+          /* First sync here. If this phone already has trading state (a
+             non-starter cash amount, open positions, or closed trades),
+             keep the local cash — it may hold P&L from an older app
+             version — and just record the server value as the baseline
+             for future Store credits. Otherwise (fresh phone) adopt the
+             server balance. */
+          var hasLocalState=(paper.cash!==10000||paper.open.length>0||paper.closed.length>0);
+          if(!hasLocalState)paper.cash=srv;
         }else if(srv>paper.lastServer){
           paper.cash+=srv-paper.lastServer;
         }
@@ -3587,9 +3594,14 @@ tpBoot(startMarketBoot);
           tpCloudAudio=a;tpCloudAudioUrl=url;
           a.onended=function(){tpStopCloud();};
           var p=a.play();
-          if(p&&p.catch)p.catch(function(){});
+          if(p&&typeof p.then==='function'){
+            /* v41.11: if the browser blocks playback (autoplay policy),
+               fall back to the phone's own speech instead of staying
+               silent — a blocked play() must not count as "played". */
+            return p.then(function(){return true;},function(){tpStopCloud();return false;});
+          }
           return true;
-        }catch(e){return false;}
+        }catch(e){tpStopCloud();return false;}
       })
       .catch(function(){return false;});
   }
