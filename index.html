@@ -738,7 +738,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .voice-btn svg{display:block}
 .voice-btn.off{opacity:.45}
 .voice-btn.off .wv{display:none}
-.voice-btn.off .mute{display:none}
+.voice-btn.off .mute{display:block !important}
 .hist-btn{flex:none;min-height:0;width:32px;height:32px;border-radius:50%;padding:0;background:transparent;border:1px solid var(--line);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;line-height:1}
 .chat-card{position:relative}
 .hist-menu{position:absolute;top:64px;right:14px;z-index:30;width:min(320px,calc(100% - 28px));max-height:340px;overflow-y:auto;background:#0d1117;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
@@ -1316,13 +1316,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v41.8<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v41.9<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.8</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.9</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -3096,6 +3096,27 @@ tpBoot(startMarketBoot);
     var tm=document.createElement('div');tm.className='m-time';tm.textContent='TradePilot AI \u00b7 live data';d.appendChild(tm);
     log.appendChild(d);if(stick)log.scrollTop=log.scrollHeight;aiChatUpdateLatest();
   }
+  /* v41.9: colour the plain-text server answers the same way the local
+     answers are coloured (gold <b> for prices/coins/%, green .up for up/
+     bullish/BUY, red .down for down/bearish/SELL) — before the v41.12
+     auth fix every answer came from the local fallback (HTML), so Sam
+     saw colours; server answers are plain text and rendered white.
+     Single-pass replace: the replacement markup is never re-scanned,
+     so a word inside a just-added tag cannot be double-wrapped. Only
+     <b>/<br>/<span class="up|down"> are produced, which the sanitizer
+     above allows. */
+  function aiColorizeServerText(t){
+    var esc=String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    esc=esc.replace(/(\$[\d,]+(?:\.\d+)?)|(\b\d+(?:\.\d+)?%)|(\b(?:up|bullish|buy)\b)|(\b(?:down|bearish|sell)\b)|(\b(?:BTC|ETH|SOL|BNB|XRP|DOGE|ADA|TRX|HYPE|ZEC)\b)/gi,function(m,p1,p2,p3,p4,p5){
+      if(p1)return '<b>'+p1+'</b>';
+      if(p2)return '<b>'+p2+'</b>';
+      if(p3)return '<span class="up">'+p3+'</span>';
+      if(p4)return '<span class="down">'+p4+'</span>';
+      if(p5)return '<b>'+p5+'</b>';
+      return m;
+    });
+    return esc.replace(/\n/g,'<br>');
+  }
   /* v41.3 (L3): dead raw-innerHTML sink aiChatAddAI deleted — it had zero callers in the previous version; aiChatAddAISafeHtml is the only HTML chat renderer. */
   function buildAskAIContext(){
     var ctx={};
@@ -3487,16 +3508,29 @@ tpBoot(startMarketBoot);
   /* Voice input + spoken answers v41.3 */
   var tpVoiceSpeak=true;
   try{tpVoiceSpeak=localStorage.getItem('tpVoiceSpeak')!=='0';}catch(e){}
+  /* v41.9: prime the TTS voices — Android WebView often reports an empty
+     voice list until 'voiceschanged' fires, and speak() called before any
+     voice is loaded is silently dropped. Cache the list and pick an en-US
+     voice explicitly so Ask AI answers are actually spoken. */
+  var tpVoices=[];
+  function tpPrimeVoices(){try{tpVoices=window.speechSynthesis?window.speechSynthesis.getVoices():[];}catch(e){tpVoices=[];}}
+  try{if('speechSynthesis' in window){tpPrimeVoices();window.speechSynthesis.addEventListener('voiceschanged',tpPrimeVoices);}}catch(e){}
   function tpSpeak(text){
     try{
       if(!tpVoiceSpeak)return;
       if(!('speechSynthesis' in window))return;
-      window.speechSynthesis.cancel();
       var clean=String(text||'').replace(/\s+/g,' ').trim();
       if(!clean)return;
       var u=new SpeechSynthesisUtterance(clean);
       u.lang='en-US';
-      window.speechSynthesis.speak(u);
+      try{
+        var vs=(tpVoices&&tpVoices.length)?tpVoices:window.speechSynthesis.getVoices();
+        for(var i=0;i<vs.length;i++){if(vs[i]&&vs[i].lang&&vs[i].lang.toLowerCase().indexOf('en')===0){u.voice=vs[i];break;}}
+      }catch(e){}
+      window.speechSynthesis.cancel();
+      /* v41.9: speak a beat after cancel() — in WebView a synchronous
+         speak() right after cancel() can be swallowed by the cancel. */
+      setTimeout(function(){try{window.speechSynthesis.speak(u);}catch(e){}},80);
     }catch(e){}
   }
   function tpStopSpeak(){try{if('speechSynthesis' in window)window.speechSynthesis.cancel();}catch(e){}}
@@ -3731,7 +3765,7 @@ tpBoot(startMarketBoot);
       function finishRemote(text){
         if(done)return;done=true;
         aiChatRemoveTyping(typing);
-        try{aiChatAddAISafe(text);}catch(e){}
+        try{aiChatAddAISafeHtml(aiColorizeServerText(text));}catch(e){}
         try{tpSpeak(aiStripTags(text));}catch(e){}
       }
       var hadImages=imgs.length>0;
