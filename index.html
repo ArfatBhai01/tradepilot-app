@@ -8,7 +8,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <!-- v41.3 (M11): meta CSP — frame-ancestors is ignored in a meta tag, so framing cannot be fixed from this file (GitHub Pages sets no headers). Google Fonts CSS stays unpinned (CSS, not code). connect-src also allows generativelanguage.googleapis.com (https+wss): the @google/genai Live SDK opens its BidiGenerateContent WebSocket there, so without it Call Aria would break. img-src also allows blob:: the app decodes attached photos/videos from blob: object URLs (aiDownscaleImage/aiVideoFrames), so without it photo attach would break. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://esm.sh https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://data-api.binance.vision wss://stream.binance.com:9443 https://arfuu0.pythonanywhere.com https://api.alternative.me https://fonts.googleapis.com https://fonts.gstatic.com https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://esm.sh https://cdn.jsdelivr.net https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://data-api.binance.vision wss://stream.binance.com:9443 https://arfuu0.pythonanywhere.com https://api.alternative.me https://fonts.googleapis.com https://fonts.gstatic.com https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<!-- v41.4 (root cause of the Call Aria toast): the app never loaded
+     Telegram's Web App script, so window.Telegram was undefined and
+     initData was always empty — even when launched from the bot's
+     Open button. This script creates window.Telegram.WebApp (with the
+     verified initData); without it the server balance, real Ask AI and
+     the Telegram call path can never work. On the plain web the script
+     simply fails to load and the guarded init below does nothing. -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>try{if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}}catch(e){}</script>
 <link rel="icon" href="data:," />
 <title>TradePilot AI Mini App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -755,6 +764,11 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 /* ---- Hamburger menu + drawer v41.3 (28 Nov 2026) ---- */
 .tp-menu-btn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(214,168,75,.35);background:rgba(17,22,28,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tp-menu-btn:active{transform:scale(.94)}
+/* v41.4: top Call pill (Sam) — Aria one tap away from the header, like the call button in a chat app. Same phone icon as the gold Call Aria button. */
+.tp-top-call{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(214,168,75,.45);background:rgba(17,22,28,.75);color:#f2f4f6;font:600 14px/1 var(--font);cursor:pointer}
+.tp-top-call svg{width:16px;height:16px;fill:#d6a84b;flex:none}
+.tp-top-call:active{transform:scale(.96)}
+@media (max-width:480px){.brand-chart{width:150px;height:28px}}
 .tp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;opacity:0;pointer-events:none;will-change:opacity;transition:opacity .22s cubic-bezier(.32,.72,.35,1)}
 .tp-backdrop.open{opacity:1;pointer-events:auto}
 .tp-drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:85vw;background:#11161c;border-right:1px solid rgba(214,168,75,.25);box-shadow:8px 0 24px rgba(0,0,0,.45);z-index:200;transform:translateX(-102%);visibility:hidden;will-change:transform;transition:transform .22s cubic-bezier(.32,.72,.35,1),visibility 0s linear .22s;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -884,6 +898,7 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-menu-btn" id="tpMenuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d6a84b" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     <div class="brand-logo"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#d6a84b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 L18 24 L26 28 L40 12"/><path d="M32 12 H40 V20"/></svg></div>
     <div><div class="brand-name">TradePilot <span>AI</span></div><div class="brand-tag">Paper trading &middot; Live signals &middot; Binance spot</div><svg class="brand-chart" viewBox="0 0 208 28" width="208" height="28" aria-hidden="true"><path class="tp-line" d="M2 24 L28 18 L52 20 L78 12 L104 14 L130 8 L156 10 L182 4 L198 2"/></svg></div>
+    <button type="button" id="tpTopCallBtn" class="tp-top-call" aria-label="Call Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></button>
   </div>
 
   <div class="strip">
@@ -1282,13 +1297,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v41.3<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v41.4<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.3</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.4</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -4174,15 +4189,16 @@ tpBoot(startMarketBoot);
   }
 
   function fetchToken() {
-    /* v41.3 (H1): a live token is minted only for a Telegram user — the
-       server verifies the raw initData. In a plain browser there is no
-       initData, so fail here (and at the Call button) instead of minting. */
+    /* v41.4: Aria works on the web too (Sam). Inside Telegram the raw
+       initData is still sent so the server mints on the Telegram path;
+       on the web there is no initData and the server mints on the capped
+       web path (5/hour per IP) instead of rejecting. */
     var _initData = null;
     try { var _w = window.Telegram && window.Telegram.WebApp; _initData = _w && _w.initData; } catch (e) {}
-    if (!_initData || typeof _initData !== "string") { var _err = new Error("Open this app inside Telegram to call Aria"); _err.telegramOnly = true; return Promise.reject(_err); }
+    var _body = (_initData && typeof _initData === "string") ? { initData: _initData } : {};
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    return fetch(TOKEN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: _initData }), cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+    return fetch(TOKEN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(_body), cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) {
         if (timer) clearTimeout(timer);
         if (res.status === 404) throw new TokenNotReady();
@@ -4190,6 +4206,7 @@ tpBoot(startMarketBoot);
           var data = null;
           try { data = JSON.parse(bodyText); } catch (e) { /* not JSON */ }
           if (!res.ok) {
+            if (res.status === 429) throw new Error("Too many Aria calls from this device right now — please try again in a little while.");
             var msg = (data && (data.error || data.message)) || bodyText.slice(0, 200) || ("HTTP " + res.status);
             throw new Error("Token request failed (HTTP " + res.status + "): " + msg);
           }
@@ -4963,8 +4980,6 @@ tpBoot(startMarketBoot);
       showIdleUI();
       if (e && e.notReady) {
         showInfo(SERVER_NOT_READY_MSG);
-      } else if (e && e.telegramOnly) {
-        showError("Open this app inside Telegram to call Aria");
       } else if (e && e.__mic) {
         showError(e.__mic.main);
       } else {
@@ -5077,13 +5092,16 @@ tpBoot(startMarketBoot);
 
   // Tapping "Call Aria" opens the floating panel and starts the call
   // at once, like Muse's call icon. End closes the panel.
-  /* v41.3 (H1): in a plain browser there is no Telegram initData, so the
-     Call Aria button must not attempt token minting — show a friendly
-     toast instead. Inside Telegram this passes straight through. */
+  /* v41.4: Aria works on the web too — the button always starts the call;
+     the server decides (Telegram path with initData, capped web path
+     without it). No Telegram-only toast any more. */
   if (openBtn) openBtn.addEventListener("click", function () {
-    var _id = null;
-    try { var _w2 = window.Telegram && window.Telegram.WebApp; _id = _w2 && _w2.initData; } catch (e) {}
-    if (!_id || typeof _id !== "string") { try { toast("Open this app inside Telegram to call Aria"); } catch (e2) {} return; }
+    openPanel(); startCall();
+  });
+  /* v41.4: top Call pill in the header — same action as the gold button.
+     startCall() already ignores taps while a call is connecting/live. */
+  var topCallBtn = document.getElementById("tpTopCallBtn");
+  if (topCallBtn) topCallBtn.addEventListener("click", function () {
     openPanel(); startCall();
   });
   if (endBtn) endBtn.addEventListener("click", function () { endCall(false); closePanel(); });
