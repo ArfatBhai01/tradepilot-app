@@ -621,8 +621,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 
 <style>
 /* ---- Brand header v7 (27 Nov 2026) — logo + TradePilot AI name, like other apps ---- */
-/* v41.7: sticky brand header (Sam) — the header + Call pill stay pinned at the top while scrolling up or down, like a chat app's pinned call control. z-index 150: above page content, below the call bar (400), drawer (200) and modal (210). Solid background so scrolled content never shows through. */
-.brand{position:sticky;top:0;z-index:150;background:var(--bg);display:flex;align-items:center;gap:12px;padding:16px 4px 12px}
+/* v41.8 (Sam correction): the whole sticky header is REVERTED — the brand header scrolls away normally again. Only the Call pill stays pinned, via a separate fixed duplicate (#tpTopCallFixed) shown when scrolled. */
+.brand{display:flex;align-items:center;gap:12px;padding:16px 4px 12px}
 .brand-logo{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0d1b2e,#07090c);border:1px solid rgba(214,168,75,.45);box-shadow:0 4px 16px rgba(0,0,0,.35),0 0 18px rgba(214,168,75,.18);display:flex;align-items:center;justify-content:center}
 .brand-name{font-size:21px;font-weight:800;letter-spacing:-.02em;color:#f2f4f6;line-height:1.1}
 .brand-name span{color:#d6a84b}
@@ -769,6 +769,9 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;will
 .tp-top-call{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(214,168,75,.45);background:rgba(17,22,28,.75);color:#f2f4f6;font:600 14px/1 var(--font);cursor:pointer}
 .tp-top-call svg{width:16px;height:16px;fill:#d6a84b;flex:none}
 .tp-top-call:active{transform:scale(.96)}
+/* v41.8: fixed Call pill — identical look to the header pill; hidden until the page is scrolled down. z-index 150: below the call bar (400). */
+.tp-top-call-fixed{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:150;display:none;margin-left:0}
+.tp-top-call-fixed.tp-fixed-show{display:inline-flex}
 /* v41.5: sticky call bar — slim fixed bar at the top, visible only while
    connecting or in a call, so the call stays visible while the chat scrolls. */
 #tpCallBar{position:fixed;top:0;left:0;right:0;z-index:400;display:flex;align-items:center;gap:8px;min-height:52px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:rgba(7,9,12,.96);border-bottom:1px solid rgba(214,168,75,.4);box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -913,6 +916,9 @@ html{scroll-behavior:smooth}
     <div><div class="brand-name">TradePilot <span>AI</span></div><div class="brand-tag">Paper trading &middot; Live signals &middot; Binance spot</div><svg class="brand-chart" viewBox="0 0 208 28" width="208" height="28" aria-hidden="true"><path class="tp-line" d="M2 24 L28 18 L52 20 L78 12 L104 14 L130 8 L156 10 L182 4 L198 2"/></svg></div>
     <button type="button" id="tpTopCallBtn" class="tp-top-call" aria-label="Call Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></button>
   </div>
+
+  <!-- v41.8: fixed Call pill (duplicate of the header pill) — shown only when scrolled down. -->
+  <button type="button" id="tpTopCallFixed" class="tp-top-call tp-top-call-fixed" aria-label="Call Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></button>
 
   <div class="strip">
     <span class="pill paper">Paper trading</span>
@@ -1310,13 +1316,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v41.7<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v41.8<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.7</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.8</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -5189,6 +5195,20 @@ tpBoot(startMarketBoot);
   if (topCallBtn) topCallBtn.addEventListener("click", function () {
     openPanel(); startCall();
   });
+  /* v41.8: fixed Call pill — same action as the header pill. Shown only
+     once the page is scrolled down (scrollY > 100); the header itself
+     scrolls away normally. startCall() already ignores taps while a call
+     is connecting/live. */
+  var topCallFixedBtn = document.getElementById("tpTopCallFixed");
+  if (topCallFixedBtn) topCallFixedBtn.addEventListener("click", function () {
+    openPanel(); startCall();
+  });
+  function updateTopCallFixed() {
+    if (!topCallFixedBtn) return;
+    topCallFixedBtn.classList.toggle("tp-fixed-show", window.scrollY > 100);
+  }
+  window.addEventListener("scroll", updateTopCallFixed, { passive: true });
+  updateTopCallFixed();
   /* v41.5: sticky call bar — mute/end reuse the panel handlers; tapping
      the bar itself reopens the full call panel. */
   if (callBarMuteBtn) callBarMuteBtn.addEventListener("click", function (ev) { ev.stopPropagation(); toggleMic(); });
