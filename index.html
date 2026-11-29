@@ -1316,13 +1316,13 @@ html{scroll-behavior:smooth}
     <button type="button" class="tp-d-item" id="tpNavData"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Market Data</button>
     <a class="tp-d-item" href="#legal" data-tp-nav="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Legal &amp; Disclosures</a>
   </div>
-  <div class="tp-drawer-foot">TradePilot AI &middot; v41.12<br>Paper trading only &middot; Not financial advice</div>
+  <div class="tp-drawer-foot">TradePilot AI &middot; v41.13<br>Paper trading only &middot; Not financial advice</div>
 </nav>
 
 <div class="tp-modal" id="tpSettingsOverlay" hidden>
   <div class="tp-modal-bar"><button type="button" class="tp-modal-back" id="tpSettingsBack">&#8249; Back</button><div class="tp-modal-title">Settings</div></div>
   <div class="tp-modal-body">
-    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.12</span></div>
+    <div class="tp-kv"><span class="k">App</span><span class="v">TradePilot AI &middot; v41.13</span></div>
     <div class="tp-kv"><span class="k">Data source</span><span class="v">Binance public API</span></div>
     <div class="tp-kv"><span class="k">Signal engine</span><span class="v">C++ &middot; GitHub Actions &middot; every 15 min</span></div>
     <div class="tp-set-row"><div><div class="tp-set-t">Reduce animations</div><div class="tp-set-s">Turn off card entrances, pulses and shimmer effects.</div></div><button type="button" class="tp-switch" id="tpToggleMotion" role="switch" aria-checked="false" aria-label="Reduce animations"></button></div>
@@ -2078,8 +2078,23 @@ function checkPending(){
     if(fill){
       var lbl=kind==='stop'?'Stop':'Limit';
       if(openPos(o.pair,o.side,o.usd,o.tag,o.sl,o.tp,o.lev||1)){
+        /* v41.13 (LOW-2): a limit fill can gap past its SL (BUY limit
+           fills below its SL) — a breached SL would instantly stop the
+           position out with $0 P&L. Drop any SL/TP already breached at
+           the fill price so the position stays open, and say so. */
+        var pos=paper.open[paper.open.length-1];
+        var note='';
+        if(pos){
+          if(pos.side==='BUY'){
+            if(pos.sl!=null&&price<=pos.sl){pos.sl=null;note+=' (Stop Loss already passed — removed)';}
+            if(pos.tp!=null&&price>=pos.tp){pos.tp=null;note+=' (Take Profit already passed — removed)';}
+          }else{
+            if(pos.sl!=null&&price>=pos.sl){pos.sl=null;note+=' (Stop Loss already passed — removed)';}
+            if(pos.tp!=null&&price<=pos.tp){pos.tp=null;note+=' (Take Profit already passed — removed)';}
+          }
+        }
         paper.pending.splice(i,1);
-        toast(lbl+' '+o.side+' filled · '+o.pair+'/USDT at '+fmt$(price,coinPrecision(o.pair)));
+        toast(lbl+' '+o.side+' filled · '+o.pair+'/USDT at '+fmt$(price,coinPrecision(o.pair))+note);
       }else{
         /* v41.10 (M1): openPos failed (usually not enough cash) — keep the
            order queued instead of dropping it; it is retried on the next
@@ -2101,6 +2116,11 @@ function takeSignal(x){
   var pair=x.pair.split('/')[0];
   var usd=Math.min(1000,paper.cash);
   if(usd<10){toast('No virtual cash left — refill your paper balance from the Store to keep trading');return}
+  /* v41.13 (LOW-3): validate the signal's SL/TP ordering against the
+     current price (the entry) before opening — a malformed signal (BUY
+     with SL above entry) would otherwise open and instantly stop out. */
+  var entry=curPrice(pair);
+  if(isFinite(entry)&&entry>0&&!slTpOk(x.side,entry,x.sl,x.tp1))return;
   if(openPos(pair,x.side,usd,'Signal · '+x.confidence+'% conf',x.sl,x.tp1)){toast('Paper '+x.side+' opened from signal at the current price '+fmt$(curPrice(pair),DEC[pair])+' (Stop Loss / Take Profit from signal)');document.getElementById('paper').scrollIntoView({behavior:'smooth'})}
 }
 var _paperKey=null; /* v41.3: structural key of the Paper lists (no live prices) */
@@ -2298,7 +2318,10 @@ function opSetSide(side){opSide=side;opMeta()}
 /* v41.3: quick-percent amounts are capped at the cash actually available
    — never forced up to $10 (with $0.58 cash the old Math.max(10, ...)
    made every quick tap fail at submit). */
-function pctAmt(pct){return Math.floor(paper.cash*pct/100*100)/100;}
+/* v41.13 (LOW-1): work in integer cents — binary floating point made
+   e.g. 0.58*100 = 57.99999999999999, so Math.floor lost $0.01 in ~2% of
+   taps (cash $0.58 @100% showed $0.57). */
+function pctAmt(pct){return Math.floor(Math.round(paper.cash*100)*pct/100)/100;}
 function opSetPct(pct){
   pct=Math.max(0,Math.min(100,pct));
   $('opAmt').value=pctAmt(pct);
@@ -3576,12 +3599,17 @@ tpBoot(startMarketBoot);
   function tpSpeakCloud(text){
     var initData=null;
     try{var w=window.Telegram&&window.Telegram.WebApp;initData=w&&w.initData;}catch(e){}
-    if(!initData||typeof initData!=='string')return Promise.resolve(false);
+    /* v41.13: no initData on the web any more means "web path", not
+       "give up" — the server now allows the human Sulafat voice on the
+       web too (tight per-IP limit), so the web no longer falls back to
+       the phone's robotic speech. A forged initData still gets a 401. */
     var clean=String(text||'').replace(/\s+/g,' ').trim();
     if(!clean)return Promise.resolve(false);
     tpStopCloud();
     try{if('speechSynthesis' in window)window.speechSynthesis.cancel();}catch(e){}
-    return fetch(TTS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:initData,text:clean.slice(0,500)}),cache:'no-store'})
+    var body={text:clean.slice(0,500)};
+    if(initData&&typeof initData==='string')body.initData=initData;
+    return fetch(TTS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
       .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(x){
         if(!tpVoiceSpeak)return false;
