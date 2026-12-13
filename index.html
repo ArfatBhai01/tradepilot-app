@@ -1384,8 +1384,6 @@ body{background:radial-gradient(900px 520px at 50% -160px,rgba(214,178,92,.09),t
 ::selection{background:rgba(216,178,92,.32);}
 /* ---------- hero spotlight beam + floor reflection ---------- */
 .tp-hero{position:relative;}
-.tp-hero::before{content:"";position:absolute;top:0;left:50%;width:min(360px,88vw);height:440px;transform:translateX(-50%) rotate(10deg);transform-origin:top center;background:linear-gradient(180deg,rgba(232,201,106,.26),rgba(232,201,106,.09) 48%,transparent 78%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(14px);pointer-events:none;z-index:0;}
-.tp-hero::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:280px;height:30px;background:radial-gradient(ellipse at center,rgba(232,201,106,.18),transparent 70%);filter:blur(6px);pointer-events:none;z-index:0;}
 .tp-hero>*{position:relative;z-index:1;}
 /* ---------- section heads: gold eyebrows ---------- */
 .sec-head{align-items:flex-end;}
@@ -6360,6 +6358,21 @@ tpBoot(startMarketBoot);
   }
   tick();
   try { setInterval(tick, 2500); } catch (e) {}
+})();
+</script>
+<style>
+/* v41.22: golden beam removed (Sam); finger-slide glow restored */
+#tpTouchGlow{position:fixed;left:0;top:0;width:140px;height:140px;border-radius:50%;pointer-events:none;z-index:9998;background:radial-gradient(circle,rgba(232,201,106,.35),rgba(232,201,106,.12) 45%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s ease;will-change:left,top,opacity}
+.tp-touch-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;background:rgba(240,213,130,.9);box-shadow:0 0 10px rgba(232,201,106,.8);transform:translate(-50%,-50%);animation:tpSparkFade .65s ease-out forwards}
+@keyframes tpSparkFade{to{opacity:0;transform:translate(-50%,-140%) scale(.3)}}
+@media(prefers-reduced-motion:reduce){#tpTouchGlow,.tp-touch-spark{display:none}}
+</style>
+<script>
+(function(){var g=document.createElement('div');g.id='tpTouchGlow';document.body.appendChild(g);var last=0;
+function move(x,y){g.style.left=x+'px';g.style.top=y+'px';g.style.opacity='1';var n=Date.now();if(n-last>70){last=n;var s=document.createElement('div');s.className='tp-touch-spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},700);}}
+window.addEventListener('touchmove',function(e){if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+window.addEventListener('touchend',function(){g.style.opacity='0'},{passive:true});
+window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.buttons)move(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
 </body>
