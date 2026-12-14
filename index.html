@@ -1465,6 +1465,31 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
 .brand-logo .tp-mark{font-family:var(--font-d);font-weight:800;font-size:26px;line-height:1;color:var(--gold-hi);}
 .tp-d-logo .tp-mark{font-family:var(--font-d);font-weight:800;font-size:20px;line-height:1;color:var(--gold-hi);}
 </style>
+
+
+<style>
+/* TradePilot · fine particle coin morph */
+.tp-particle-card{padding:12px 12px 16px!important;text-align:left!important;background:#0b1220!important;border:1px solid rgba(216,178,92,.2)!important}
+.tp-particle-stage{position:relative;aspect-ratio:1.34/1!important;min-height:245px;max-height:430px;background:
+ radial-gradient(ellipse at 50% 48%,rgba(181,137,48,.12),transparent 48%),
+ radial-gradient(ellipse at 50% 100%,rgba(27,48,78,.34),transparent 60%),
+ #080e19!important;border:1px solid rgba(216,178,92,.18)!important;border-radius:17px!important;overflow:hidden;touch-action:pan-y;isolation:isolate}
+#tpCoinParticles{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+#tpCoinParticles:active{cursor:grabbing}
+.tp-particle-top,.tp-particle-bottom{position:absolute;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2;font-family:var(--font-m,ui-monospace,monospace);font-size:9px;letter-spacing:.16em;color:rgba(221,202,155,.62)}
+.tp-particle-top{top:13px}
+.tp-particle-bottom{bottom:13px;align-items:flex-end}
+.tp-particle-bottom strong{font-size:12px;letter-spacing:.2em;color:#e8c875;font-weight:600}
+.tp-particle-bottom span{font-size:8px;color:rgba(221,202,155,.45)}
+.tp-particle-live{display:inline-flex;align-items:center;gap:7px}
+.tp-particle-live i{width:5px;height:5px;border-radius:50%;background:#d6b15f;box-shadow:0 0 9px rgba(214,177,95,.8);animation:tpParticlePulse 1.7s infinite}
+@keyframes tpParticlePulse{50%{opacity:.35;box-shadow:0 0 2px rgba(214,177,95,.3)}}
+.tp-particle-card h3{margin:13px 2px 3px!important;font-size:16px!important}
+.tp-particle-card p{margin:0 2px!important;color:#91a0b8!important;font-size:12px!important;line-height:1.55}
+@media(max-width:480px){.tp-particle-stage{min-height:230px}.tp-particle-card{padding:9px 9px 13px!important}}
+@media(prefers-reduced-motion:reduce){.tp-particle-live i{animation:none}}
+</style>
+
 </head>
 <body>
   <!-- v41.15 splash + onboarding (first-load experience; live app boots underneath) -->
@@ -1505,24 +1530,16 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
   <!-- v41.8: fixed Call pill (duplicate of the header pill) — shown only when scrolled down. -->
   <button type="button" id="tpTopCallFixed" class="tp-top-call tp-top-call-fixed" aria-label="Call Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></button>
 
-  <!-- v41.21 hero: video ad (preview visual; live data untouched) -->
-  <section class="tp41-hero" aria-label="TradePilot video">
-    <div class="card tp-ad-card">
-      <div class="tp-ad-media" id="tpAdMedia">
-        <video id="tpAdVideo" src="tradepilot-ad.mp4" autoplay muted loop playsinline preload="metadata" aria-label="TradePilot AI video ad"></video>
-        <button type="button" id="tpAdSoundBtn" class="tp-ad-sound" aria-label="Unmute ad sound" aria-pressed="false">
-          <svg class="ic-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          <svg class="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-        </button>
-        <div class="tp-ad-fallback" id="tpAdFallback" hidden>
-          <div class="tp-ad-fb-candles" aria-hidden="true"><i style="height:34px;background:#0ecb81;animation-delay:0s"></i><i style="height:52px;background:#f6465d;animation-delay:.3s"></i><i style="height:26px;background:#0ecb81;animation-delay:.6s"></i><i style="height:56px;background:#0ecb81;animation-delay:.9s"></i><i style="height:40px;background:#f6465d;animation-delay:1.2s"></i><i style="height:50px;background:#0ecb81;animation-delay:1.5s"></i><i style="height:30px;background:#f6465d;animation-delay:1.8s"></i></div>
-          <div class="tp-ad-fb-flash"><span class="fb-buy">&#9650; BUY</span><span class="fb-sell">&#9660; SELL</span></div>
-          <div class="tp-ad-fb-ticker">BTC &middot; ETH &middot; BNB &middot; XRP &middot; SOL &middot; TRX &middot; HYPE &middot; ZEC &middot; DOGE &middot; ADA</div>
-          <div class="tp-ad-fb-brand">Tr<span>&Lambda;</span>depilot AI &mdash; Markets move. You stay ahead.</div>
-        </div>
+  <!-- Interactive fine-particle coin morph visual -->
+  <section class="tp41-hero" aria-label="Interactive crypto particle animation">
+    <div class="card tp-ad-card tp-particle-card">
+      <div class="tp-ad-media tp-particle-stage" id="tpParticleStage">
+        <canvas id="tpCoinParticles" aria-label="Touch and drag to move the golden coin particles"></canvas>
+        <div class="tp-particle-top"><span class="tp-particle-live"><i></i> PARTICLE MORPH</span><span id="tpParticleCounter">01 / 04</span></div>
+        <div class="tp-particle-bottom"><strong id="tpParticleName">BITCOIN</strong><span>TOUCH &amp; MOVE</span></div>
       </div>
       <h3>Every coin. One pilot.</h3>
-      <p>Pick any coin and get the full candle chart, indicators and an AI read &mdash; on demand. Tap the speaker on the video for sound.</p>
+      <p>Fine golden particles morph between live-market favourites. Drag across the visual to disturb the particles and swipe to change the coin.</p>
     </div>
   </section>
   <div class="strip">
@@ -6216,44 +6233,8 @@ tpBoot(startMarketBoot);
           if (dx > 42 && obIdx > 0) obGo(obIdx - 1);
           touchX = null;
         }, { passive: true });
-        /* ---------------- v41.21 video ad (replaces the 3D cube + gold-dust morph) ----------------
-           The video is muted by default so autoplay is allowed; the speaker
-           button on the ad unmutes it (a user gesture, so sound is allowed).
-           If the mp4 cannot load, the animated fallback fills the same box —
-           never a blank hole. */
-        var adVideo = $("#tpAdVideo"), adSoundBtn = $("#tpAdSoundBtn"), adFallback = $("#tpAdFallback"), adFailed = false;
-        function showAdFallback() {
-          if (adFailed) return;
-          adFailed = true;
-          if (adVideo) adVideo.style.display = "none";
-          if (adSoundBtn) adSoundBtn.style.display = "none";
-          if (adFallback) adFallback.hidden = false;
-        }
-        function tryPlayAd() {
-          if (!adVideo || adFailed) return;
-          try { var p = adVideo.play(); if (p && p.catch) p.catch(function () { /* autoplay blocked — muted autoplay retries on the next tap */ }); } catch (e) {}
-        }
-        function initAdVideo() {
-          if (!adVideo) return;
-          adVideo.muted = true; /* default muted so autoplay is allowed */
-          adVideo.addEventListener("error", showAdFallback);
-          /* No mp4 / bad file: the error event may not fire in every WebView,
-             so also check after 5s — NETWORK_NO_SOURCE means no video at all. */
-          setTimeout(function () {
-            if (!adFailed && adVideo.networkState === 3) showAdFallback();
-          }, 5000);
-          if (adSoundBtn) adSoundBtn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            if (adFailed || !adVideo) return;
-            adVideo.muted = !adVideo.muted;
-            if (!adVideo.muted) tryPlayAd();
-            adSoundBtn.classList.toggle("tp-ad-unmuted", !adVideo.muted);
-            adSoundBtn.setAttribute("aria-pressed", adVideo.muted ? "false" : "true");
-            adSoundBtn.setAttribute("aria-label", adVideo.muted ? "Unmute ad sound" : "Mute ad sound");
-          });
-          tryPlayAd();
-        }
-        initAdVideo();
+        /* Interactive particle coin visual is initialized in its own isolated script. */
+
       })();
   </script>
 <!-- v41.21 dashboard JS: tap-to-open cards + live compact signal card.
@@ -6361,61 +6342,147 @@ tpBoot(startMarketBoot);
 })();
 </script>
 <style>
-/* v41.23: touch glow removed (Sam); floating social logo icons restored */
-#tpSocialFloat{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.tp-soc{position:absolute;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(16,24,44,.55);border:1px solid rgba(232,201,106,.28);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:.85;will-change:transform,opacity;transition:opacity .45s ease}
-.tp-soc svg{width:20px;height:20px;display:block}
-.tp-soc.swap{opacity:0}
-@media(prefers-reduced-motion:reduce){#tpSocialFloat{display:none}}
+/* v41.22: golden beam removed (Sam); finger-slide glow restored */
+#tpTouchGlow{position:fixed;left:0;top:0;width:140px;height:140px;border-radius:50%;pointer-events:none;z-index:9998;background:radial-gradient(circle,rgba(232,201,106,.35),rgba(232,201,106,.12) 45%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s ease;will-change:left,top,opacity}
+.tp-touch-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;background:rgba(240,213,130,.9);box-shadow:0 0 10px rgba(232,201,106,.8);transform:translate(-50%,-50%);animation:tpSparkFade .65s ease-out forwards}
+@keyframes tpSparkFade{to{opacity:0;transform:translate(-50%,-140%) scale(.3)}}
+@media(prefers-reduced-motion:reduce){#tpTouchGlow,.tp-touch-spark{display:none}}
 </style>
 <script>
-(function(){
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var ICONS={
-instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#E1306C" stroke="none"/></svg>',
-tiktok:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.2 2.7-3V3h3.1z"/></svg>',
-youtube:'<svg viewBox="0 0 24 24" fill="#FF0033"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15.2V8.8L15.5 12z"/></svg>',
-telegram:'<svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7L18.4 7c.4-.3-.1-.5-.6-.2L7.3 13.4 2.8 12c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.8z"/></svg>',
-x:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8zm-1.1 16.1h1.7L7.4 4.8H5.6z"/></svg>',
-whatsapp:'<svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>'};
-var KEYS=Object.keys(ICONS);
-var layer=document.createElement('div');layer.id='tpSocialFloat';document.body.appendChild(layer);
-var W=innerWidth,H=innerHeight,px=-999,py=-999,items=[];
-var spots=[[.06,.16],[.86,.14],[.1,.42],[.88,.4],[.07,.68],[.87,.66],[.16,.88],[.8,.88]];
-spots.forEach(function(s,i){
- var el=document.createElement('div');el.className='tp-soc';
- var key=KEYS[i%KEYS.length];el.innerHTML=ICONS[key];layer.appendChild(el);
- items.push({el:el,key:key,hx:s[0],hy:s[1],x:s[0]*W,y:s[1]*H,vx:0,vy:0,ph:Math.random()*6.28});
-});
-function track(x,y){px=x;py=y}
-addEventListener('touchmove',function(e){if(e.touches[0])track(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-addEventListener('touchend',function(){px=py=-999},{passive:true});
-addEventListener('pointermove',function(e){track(e.clientX,e.clientY)},{passive:true});
-addEventListener('resize',function(){W=innerWidth;H=innerHeight},{passive:true});
-var t0=performance.now();
-function frame(now){
- var t=(now-t0)/1000;
- items.forEach(function(it){
-  var hx=it.hx*W+Math.sin(t*.7+it.ph)*10, hy=it.hy*H+Math.cos(t*.55+it.ph)*12;
-  it.vx+=(hx-it.x)*.012; it.vy+=(hy-it.y)*.012;
-  var dx=it.x-px, dy=it.y-py, d2=dx*dx+dy*dy;
-  if(d2<14400&&d2>1){var d=Math.sqrt(d2),f=(120-d)/120*2.6;it.vx+=dx/d*f;it.vy+=dy/d*f;}
-  it.vx*=.88;it.vy*=.88;it.x+=it.vx;it.y+=it.vy;it.x=Math.max(24,Math.min(W-24,it.x));it.y=Math.max(24,Math.min(H-24,it.y));
-  it.el.style.transform='translate('+(it.x-19)+'px,'+(it.y-19)+'px) rotate('+(Math.sin(t*.6+it.ph)*7)+'deg)';
- });
- if(!document.hidden)requestAnimationFrame(frame);else setTimeout(function(){requestAnimationFrame(frame)},500);
-}
-requestAnimationFrame(frame);
-/* time-to-time change: one icon swaps brand every 6s */
-setInterval(function(){
- var it=items[Math.floor(Math.random()*items.length)];
- it.el.classList.add('swap');
- setTimeout(function(){
-  var next;do{next=KEYS[Math.floor(Math.random()*KEYS.length)]}while(next===it.key);
-  it.key=next;it.el.innerHTML=ICONS[next];it.el.classList.remove('swap');
- },460);
-},6000);
+(function(){var g=document.createElement('div');g.id='tpTouchGlow';document.body.appendChild(g);var last=0;
+function move(x,y){g.style.left=x+'px';g.style.top=y+'px';g.style.opacity='1';var n=Date.now();if(n-last>70){last=n;var s=document.createElement('div');s.className='tp-touch-spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},700);}}
+window.addEventListener('touchmove',function(e){if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+window.addEventListener('touchend',function(){g.style.opacity='0'},{passive:true});
+window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.buttons)move(e.clientX,e.clientY)},{passive:true});
 })();
 </script>
+
+<script>
+/* Fine-grain interactive crypto particle morph. Isolated from trading logic. */
+(function(){
+  "use strict";
+  var canvas=document.getElementById("tpCoinParticles");
+  var stage=document.getElementById("tpParticleStage");
+  if(!canvas||!stage||!canvas.getContext)return;
+  var ctx=canvas.getContext("2d",{alpha:true});
+  var nameEl=document.getElementById("tpParticleName");
+  var countEl=document.getElementById("tpParticleCounter");
+  var names=["BITCOIN","ETHEREUM","SOLANA","BNB"];
+  var index=0, width=0,height=0,dpr=1,particles=[],dust=[];
+  var pointer={x:-9999,y:-9999,down:false,lastX:0,startX:0,startY:0,moved:false};
+  var lastTime=0,cycleAt=0,raf=0,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rand=function(a,b){return a+Math.random()*(b-a)};
+  function drawBitcoin(c,w,h){
+    c.save();c.translate(w/2,h/2);c.strokeStyle="#fff";c.fillStyle="#fff";c.lineWidth=10;
+    c.font="bold "+Math.round(h*.72)+"px Arial, sans-serif";c.textAlign="center";c.textBaseline="middle";
+    c.fillText("B",0,0);
+    c.lineWidth=8;c.lineCap="round";c.beginPath();c.moveTo(-h*.115,-h*.30);c.lineTo(-h*.115,h*.30);c.moveTo(-h*.035,-h*.30);c.lineTo(-h*.035,h*.30);c.stroke();c.restore();
+  }
+  function drawEthereum(c,w,h){
+    c.save();c.translate(w/2,h/2);c.fillStyle="#fff";
+    c.beginPath();c.moveTo(0,-h*.43);c.lineTo(-w*.17,-h*.03);c.lineTo(0,h*.075);c.lineTo(w*.17,-h*.03);c.closePath();c.fill();
+    c.globalAlpha=.72;c.beginPath();c.moveTo(0,h*.13);c.lineTo(-w*.17,h*.035);c.lineTo(0,h*.43);c.lineTo(w*.17,h*.035);c.closePath();c.fill();c.restore();
+  }
+  function drawSolana(c,w,h){
+    c.save();c.translate(w/2,h/2);c.fillStyle="#fff";
+    var barW=w*.48,barH=h*.105,slant=h*.10;
+    [-.25,0,.25].forEach(function(y){
+      c.beginPath();c.moveTo(-barW/2+slant,y*h-barH/2);c.lineTo(barW/2,y*h-barH/2);c.lineTo(barW/2-slant,y*h+barH/2);c.lineTo(-barW/2,y*h+barH/2);c.closePath();c.fill();
+    });c.restore();
+  }
+  function drawBNB(c,w,h){
+    c.save();c.translate(w/2,h/2);c.fillStyle="#fff";
+    function diamond(x,y,s){c.beginPath();c.moveTo(x,y-s);c.lineTo(x+s,y);c.lineTo(x,y+s);c.lineTo(x-s,y);c.closePath();c.fill();}
+    var s=h*.12;diamond(0,0,s*1.42);diamond(0,-s*2.05,s);diamond(0,s*2.05,s);diamond(-s*2.05,0,s);diamond(s*2.05,0,s);
+    diamond(-s*1.45,-s*1.45,s*.68);diamond(s*1.45,-s*1.45,s*.68);diamond(-s*1.45,s*1.45,s*.68);diamond(s*1.45,s*1.45,s*.68);
+    c.restore();
+  }
+  var drawers=[drawBitcoin,drawEthereum,drawSolana,drawBNB];
+  function makeTargets(){
+    var mw=480,mh=280,off=document.createElement("canvas");off.width=mw;off.height=mh;
+    var oc=off.getContext("2d");oc.clearRect(0,0,mw,mh);drawers[index](oc,mw,mh);
+    var data=oc.getImageData(0,0,mw,mh).data,pts=[];
+    /* Close sampling keeps the silhouette crisp while each particle stays pin-sharp. */
+    for(var y=8;y<mh-8;y+=3)for(var x=8;x<mw-8;x+=3){
+      var a=data[(y*mw+x)*4+3];if(a>100)pts.push({x:(x/mw)*width,y:(y/mh)*height});
+    }
+    /* Fixed particle count across symbols prevents visual density jumps. */
+    var wanted=Math.min(2400,Math.max(900,Math.floor(width*height/48)));
+    var targets=[];
+    for(var k=0;k<wanted;k++){
+      var p=pts[k%pts.length]||{x:width/2,y:height/2};
+      targets.push({x:p.x+rand(-.7,.7),y:p.y+rand(-.7,.7)});
+    }
+    return targets;
+  }
+  function rebuild(){
+    var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+    width=r.width;height=r.height;dpr=Math.min(window.devicePixelRatio||1,1.65);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var targets=makeTargets();
+    if(!particles.length){
+      particles=targets.map(function(t){return{x:rand(width*.25,width*.75),y:rand(height*.2,height*.8),vx:0,vy:0,tx:t.x,ty:t.y,size:rand(.55,1.12),phase:rand(0,6.28),alpha:rand(.52,.96)}});
+    }else{
+      targets.forEach(function(t,i){
+        if(!particles[i])particles[i]={x:rand(0,width),y:rand(0,height),vx:0,vy:0,size:rand(.55,1.12),phase:rand(0,6.28),alpha:rand(.52,.96)};
+        particles[i].tx=t.x;particles[i].ty=t.y;
+      });
+      particles.length=targets.length;
+    }
+    dust=[];for(var d=0;d<180;d++)dust.push({x:rand(0,width),y:rand(0,height),r:rand(.25,.65),a:rand(.08,.25),p:rand(0,6.28)});
+  }
+  function setCoin(next){
+    index=(next+names.length)%names.length;
+    if(nameEl)nameEl.textContent=names[index];
+    if(countEl)countEl.textContent=("0"+(index+1)).slice(-2)+" / 04";
+    var targets=makeTargets();
+    targets.forEach(function(t,i){if(particles[i]){particles[i].tx=t.x;particles[i].ty=t.y;}});
+    cycleAt=performance.now()+5200;
+  }
+  function movePointer(e){
+    var r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;
+    if(pointer.down){var dx=e.clientX-pointer.lastX;if(Math.abs(e.clientX-pointer.startX)>8||Math.abs(e.clientY-pointer.startY)>8)pointer.moved=true;}
+    pointer.lastX=e.clientX;
+  }
+  canvas.addEventListener("pointerdown",function(e){pointer.down=true;pointer.startX=e.clientX;pointer.startY=e.clientY;pointer.lastX=e.clientX;pointer.moved=false;try{canvas.setPointerCapture(e.pointerId)}catch(_e){}});
+  canvas.addEventListener("pointermove",movePointer);
+  canvas.addEventListener("pointerup",function(e){
+    if(pointer.down&&pointer.moved&&Math.abs(e.clientX-pointer.startX)>48){setCoin(index+(e.clientX<pointer.startX?1:-1));}
+    pointer.down=false;pointer.x=-9999;pointer.y=-9999;
+  });
+  canvas.addEventListener("pointercancel",function(){pointer.down=false;pointer.x=-9999;pointer.y=-9999;});
+  canvas.addEventListener("pointerleave",function(){if(!pointer.down){pointer.x=-9999;pointer.y=-9999;}});
+  function frame(now){
+    raf=0;if(!width||!height)return;
+    var dt=Math.min(32,now-(lastTime||now));lastTime=now;
+    if(!reduced&&now>cycleAt&&!pointer.down)setCoin(index+1);
+    ctx.clearRect(0,0,width,height);
+    /* Low-contrast ambient dust: intentionally separate from the crisp logo points. */
+    for(var q=0;q<dust.length;q++){var z=dust[q];ctx.globalAlpha=z.a*(.72+.28*Math.sin(now*.0007+z.p));ctx.fillStyle="#d8b86d";ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,Math.PI*2);ctx.fill();}
+    ctx.globalAlpha=1;
+    var ease=Math.min(1,dt/16);
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i],dx=p.tx-p.x,dy=p.ty-p.y;
+      p.vx+=dx*.018*ease;p.vy+=dy*.018*ease;
+      if(pointer.x>-100){
+        var rx=p.x-pointer.x,ry=p.y-pointer.y,dist=Math.sqrt(rx*rx+ry*ry)||1,rad=92;
+        if(dist<rad){var force=(1-dist/rad)*1.9;p.vx+=(rx/dist)*force*ease;p.vy+=(ry/dist)*force*ease;}
+      }
+      p.vx*=.84;p.vy*=.84;p.x+=p.vx*ease;p.y+=p.vy*ease;
+      var shimmer=.76+.24*Math.sin(now*.0018+p.phase);
+      ctx.globalAlpha=p.alpha*shimmer;ctx.fillStyle=i%13===0?"#fff0bd":"#e5bd66";
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(!reduced)raf=requestAnimationFrame(frame);
+  }
+  rebuild();setCoin(0);cycleAt=performance.now()+5200;
+  if(reduced){frame(performance.now());}else raf=requestAnimationFrame(frame);
+  if(window.ResizeObserver){new ResizeObserver(function(){rebuild()}).observe(stage);}else window.addEventListener("resize",rebuild);
+  document.addEventListener("visibilitychange",function(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else if(!reduced&&!raf){lastTime=0;raf=requestAnimationFrame(frame);}});
+})();
+</script>
+
 </body>
 </html>
