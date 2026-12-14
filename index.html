@@ -1469,11 +1469,10 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
 
 <style>
 /* TradePilot · fine particle coin morph */
-.tp-particle-card{padding:12px 12px 16px!important;text-align:left!important;background:#0b1220!important;border:1px solid rgba(216,178,92,.2)!important}
+.tp-particle-card{padding:8px 0 18px!important;text-align:left!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .tp-particle-stage{position:relative;aspect-ratio:1.34/1!important;min-height:245px;max-height:430px;background:
- radial-gradient(ellipse at 50% 48%,rgba(181,137,48,.12),transparent 48%),
- radial-gradient(ellipse at 50% 100%,rgba(27,48,78,.34),transparent 60%),
- #080e19!important;border:1px solid rgba(216,178,92,.18)!important;border-radius:17px!important;overflow:hidden;touch-action:pan-y;isolation:isolate}
+ radial-gradient(ellipse at 50% 48%,rgba(181,137,48,.075),transparent 52%),
+ #080e19!important;border:1px solid rgba(216,178,92,.12)!important;border-radius:17px!important;overflow:hidden;touch-action:pan-y;isolation:isolate}
 #tpCoinParticles{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:grab}
 #tpCoinParticles:active{cursor:grabbing}
 .tp-particle-top,.tp-particle-bottom{position:absolute;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:2;font-family:var(--font-m,ui-monospace,monospace);font-size:9px;letter-spacing:.16em;color:rgba(221,202,155,.62)}
@@ -1484,8 +1483,8 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
 .tp-particle-live{display:inline-flex;align-items:center;gap:7px}
 .tp-particle-live i{width:5px;height:5px;border-radius:50%;background:#d6b15f;box-shadow:0 0 9px rgba(214,177,95,.8);animation:tpParticlePulse 1.7s infinite}
 @keyframes tpParticlePulse{50%{opacity:.35;box-shadow:0 0 2px rgba(214,177,95,.3)}}
-.tp-particle-card h3{margin:13px 2px 3px!important;font-size:16px!important}
-.tp-particle-card p{margin:0 2px!important;color:#91a0b8!important;font-size:12px!important;line-height:1.55}
+.tp-particle-card h3{margin:13px 10px 3px!important;font-size:16px!important}
+.tp-particle-card p{margin:0 10px!important;color:#91a0b8!important;font-size:12px!important;line-height:1.55}
 @media(max-width:480px){.tp-particle-stage{min-height:230px}.tp-particle-card{padding:9px 9px 13px!important}}
 @media(prefers-reduced-motion:reduce){.tp-particle-live i{animation:none}}
 </style>
@@ -1529,20 +1528,7 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
 
   <!-- v41.8: fixed Call pill (duplicate of the header pill) — shown only when scrolled down. -->
   <button type="button" id="tpTopCallFixed" class="tp-top-call tp-top-call-fixed" aria-label="Call Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span>Call</span></button>
-
-  <!-- Interactive fine-particle coin morph visual -->
-  <section class="tp41-hero" aria-label="Interactive crypto particle animation">
-    <div class="card tp-ad-card tp-particle-card">
-      <div class="tp-ad-media tp-particle-stage" id="tpParticleStage">
-        <canvas id="tpCoinParticles" aria-label="Touch and drag to move the golden coin particles"></canvas>
-        <div class="tp-particle-top"><span class="tp-particle-live"><i></i> PARTICLE MORPH</span><span id="tpParticleCounter">01 / 04</span></div>
-        <div class="tp-particle-bottom"><strong id="tpParticleName">BITCOIN</strong><span>TOUCH &amp; MOVE</span></div>
-      </div>
-      <h3>Every coin. One pilot.</h3>
-      <p>Fine golden particles morph between live-market favourites. Drag across the visual to disturb the particles and swipe to change the coin.</p>
-    </div>
-  </section>
-  <div class="strip">
+<div class="strip">
     <span class="pill paper">Paper trading</span>
     <span class="pill"><span class="dot"></span> C++ signal engine</span>
     <span class="spacer"></span>
@@ -1893,6 +1879,20 @@ body.tp-reduce-motion .splash-logo .ch{opacity:1;transform:none;}
   <section>
     <div class="risk"><b>Risk warning:</b> Crypto trading is high risk and prices can move fast. Signals are model output, not financial advice — in this app's own backtest above, most closed signals did <b>not</b> reach their final target. Never trade money you cannot afford to lose, always use a stop loss, and treat paper results as practice only: real markets add fees, slippage and emotion that paper trading does not.</div>
   </section>
+
+  <!-- Interactive particle morph moved to the very bottom, above the footer -->
+  <!-- Interactive fine-particle coin morph visual -->
+    <section class="tp41-hero" aria-label="Interactive crypto particle animation">
+      <div class="card tp-ad-card tp-particle-card">
+        <div class="tp-ad-media tp-particle-stage" id="tpParticleStage">
+          <canvas id="tpCoinParticles" aria-label="Touch and drag to move the golden coin particles"></canvas>
+          <div class="tp-particle-top"><span class="tp-particle-live"><i></i> PARTICLE MORPH</span><span id="tpParticleCounter">01 / 04</span></div>
+          <div class="tp-particle-bottom"><strong id="tpParticleName">BITCOIN</strong><span>TOUCH &amp; MOVE</span></div>
+        </div>
+        <h3>Every coin. One pilot.</h3>
+        <p>Fine golden particles morph between live-market favourites. Drag across the visual to disturb the particles and swipe to change the coin.</p>
+      </div>
+    </section>
 
   <footer>
     TradePilot AI · Telegram Mini App. Live market data streams from the Binance public API — prices, candles and USDT spot pairs update in real time — and signals come from the TradePilot AI engine every 15 minutes. Fear & Greed sentiment is fetched live from alternative.me. Opened inside Telegram, your paper balance is saved on the TradePilot server to your Telegram account: the $10,000 starter balance is granted once only, a $0 balance stays $0, and Stars top-ups credited by the bot show here when you reopen the app. Open positions and trade history are saved on this phone. Opened in a regular browser, the balance is saved on this phone only, so clearing your browser data or switching phones starts it fresh.<br/>
@@ -6341,24 +6341,10 @@ tpBoot(startMarketBoot);
   try { setInterval(tick, 2500); } catch (e) {}
 })();
 </script>
-<style>
-/* v41.22: golden beam removed (Sam); finger-slide glow restored */
-#tpTouchGlow{position:fixed;left:0;top:0;width:140px;height:140px;border-radius:50%;pointer-events:none;z-index:9998;background:radial-gradient(circle,rgba(232,201,106,.35),rgba(232,201,106,.12) 45%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s ease;will-change:left,top,opacity}
-.tp-touch-spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;background:rgba(240,213,130,.9);box-shadow:0 0 10px rgba(232,201,106,.8);transform:translate(-50%,-50%);animation:tpSparkFade .65s ease-out forwards}
-@keyframes tpSparkFade{to{opacity:0;transform:translate(-50%,-140%) scale(.3)}}
-@media(prefers-reduced-motion:reduce){#tpTouchGlow,.tp-touch-spark{display:none}}
-</style>
-<script>
-(function(){var g=document.createElement('div');g.id='tpTouchGlow';document.body.appendChild(g);var last=0;
-function move(x,y){g.style.left=x+'px';g.style.top=y+'px';g.style.opacity='1';var n=Date.now();if(n-last>70){last=n;var s=document.createElement('div');s.className='tp-touch-spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},700);}}
-window.addEventListener('touchmove',function(e){if(e.touches[0])move(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-window.addEventListener('touchend',function(){g.style.opacity='0'},{passive:true});
-window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.buttons)move(e.clientX,e.clientY)},{passive:true});
-})();
-</script>
+<style>/* v41.23: no global finger glow or sparkle trail */ #tpTouchGlow,.tp-touch-spark{display:none!important}</style>
 
 <script>
-/* Fine-grain interactive crypto particle morph. Isolated from trading logic. */
+/* Fine-grain interactive crypto particle morph v41.23. Isolated from trading logic. */
 (function(){
   "use strict";
   var canvas=document.getElementById("tpCoinParticles");
@@ -6368,7 +6354,7 @@ window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.
   var nameEl=document.getElementById("tpParticleName");
   var countEl=document.getElementById("tpParticleCounter");
   var names=["BITCOIN","ETHEREUM","SOLANA","BNB"];
-  var index=0, width=0,height=0,dpr=1,particles=[],dust=[];
+  var index=0, width=0,height=0,dpr=1,particles=[];
   var pointer={x:-9999,y:-9999,down:false,lastX:0,startX:0,startY:0,moved:false};
   var lastTime=0,cycleAt=0,raf=0,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var rand=function(a,b){return a+Math.random()*(b-a)};
@@ -6422,15 +6408,15 @@ window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.
     ctx.setTransform(dpr,0,0,dpr,0,0);
     var targets=makeTargets();
     if(!particles.length){
-      particles=targets.map(function(t){return{x:rand(width*.25,width*.75),y:rand(height*.2,height*.8),vx:0,vy:0,tx:t.x,ty:t.y,size:rand(.55,1.12),phase:rand(0,6.28),alpha:rand(.52,.96)}});
+      particles=targets.map(function(t){return{x:rand(width*.25,width*.75),y:rand(height*.2,height*.8),vx:0,vy:0,tx:t.x,ty:t.y,size:rand(.62,.92),phase:rand(0,6.28),alpha:rand(.72,.98)}});
     }else{
       targets.forEach(function(t,i){
-        if(!particles[i])particles[i]={x:rand(0,width),y:rand(0,height),vx:0,vy:0,size:rand(.55,1.12),phase:rand(0,6.28),alpha:rand(.52,.96)};
+        if(!particles[i])particles[i]={x:rand(0,width),y:rand(0,height),vx:0,vy:0,size:rand(.62,.92),phase:rand(0,6.28),alpha:rand(.72,.98)};
         particles[i].tx=t.x;particles[i].ty=t.y;
       });
       particles.length=targets.length;
     }
-    dust=[];for(var d=0;d<180;d++)dust.push({x:rand(0,width),y:rand(0,height),r:rand(.25,.65),a:rand(.08,.25),p:rand(0,6.28)});
+    /* Ambient star particles intentionally removed. */
   }
   function setCoin(next){
     index=(next+names.length)%names.length;
@@ -6458,20 +6444,18 @@ window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&e.
     var dt=Math.min(32,now-(lastTime||now));lastTime=now;
     if(!reduced&&now>cycleAt&&!pointer.down)setCoin(index+1);
     ctx.clearRect(0,0,width,height);
-    /* Low-contrast ambient dust: intentionally separate from the crisp logo points. */
-    for(var q=0;q<dust.length;q++){var z=dust[q];ctx.globalAlpha=z.a*(.72+.28*Math.sin(now*.0007+z.p));ctx.fillStyle="#d8b86d";ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,Math.PI*2);ctx.fill();}
+    /* No ambient star dust: only the coin mark is rendered. */
     ctx.globalAlpha=1;
-    var ease=Math.min(1,dt/16);
+    var ease=Math.min(1.35,dt/16);
     for(var i=0;i<particles.length;i++){
       var p=particles[i],dx=p.tx-p.x,dy=p.ty-p.y;
-      p.vx+=dx*.018*ease;p.vy+=dy*.018*ease;
-      if(pointer.x>-100){
-        var rx=p.x-pointer.x,ry=p.y-pointer.y,dist=Math.sqrt(rx*rx+ry*ry)||1,rad=92;
-        if(dist<rad){var force=(1-dist/rad)*1.9;p.vx+=(rx/dist)*force*ease;p.vy+=(ry/dist)*force*ease;}
+      p.vx+=dx*.024*ease;p.vy+=dy*.024*ease;
+      if(pointer.down&&pointer.x>-100){
+        var rx=p.x-pointer.x,ry=p.y-pointer.y,dist=Math.sqrt(rx*rx+ry*ry)||1,rad=118;
+        if(dist<rad){var force=(1-dist/rad)*1.05;p.vx+=(rx/dist)*force*ease;p.vy+=(ry/dist)*force*ease;}
       }
-      p.vx*=.84;p.vy*=.84;p.x+=p.vx*ease;p.y+=p.vy*ease;
-      var shimmer=.76+.24*Math.sin(now*.0018+p.phase);
-      ctx.globalAlpha=p.alpha*shimmer;ctx.fillStyle=i%13===0?"#fff0bd":"#e5bd66";
+      p.vx*=.79;p.vy*=.79;p.x+=p.vx*ease;p.y+=p.vy*ease;
+      ctx.globalAlpha=p.alpha;ctx.fillStyle=i%19===0?"#fff0bd":"#e5bd66";
       ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
     }
     ctx.globalAlpha=1;
